@@ -1,0 +1,177 @@
+2026-12-02T18:11:32.4555551Z Current runner version: '2.338.2'
+2026-12-02T18:11:32.4578486Z ##[group]Runner Image Provisioner
+2026-12-02T18:11:32.4579440Z Hosted Compute Agent
+2026-12-02T18:11:32.4580000Z Version: 20261111.635
+2026-12-02T18:11:32.4580625Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-02T18:11:32.4581629Z Build Date: 2026-11-11T01:49:01Z
+2026-12-02T18:11:32.4582328Z Worker ID: {16eaf2f8-96d5-4569-a68e-d07c6fc81e0a}
+2026-12-02T18:11:32.4583061Z Region: us-east-1
+2026-12-02T18:11:32.4583606Z Cloud: AWS
+2026-12-02T18:11:32.4584133Z ##[endgroup]
+2026-12-02T18:11:32.4585667Z ##[group]Operating System
+2026-12-02T18:11:32.4586239Z Ubuntu
+2026-12-02T18:11:32.4586795Z 24.04.5
+2026-12-02T18:11:32.4587274Z LTS
+2026-12-02T18:11:32.4587819Z ##[endgroup]
+2026-12-02T18:11:32.4588347Z ##[group]Runner Image
+2026-12-02T18:11:32.4588922Z Image: ubuntu-24.04
+2026-12-02T18:11:32.4589491Z Version: 20261129.29.1
+2026-12-02T18:11:32.4590744Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-02T18:11:32.4592648Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-02T18:11:32.4593605Z ##[endgroup]
+2026-12-02T18:11:32.4594712Z ##[group]GITHUB_TOKEN Permissions
+2026-12-02T18:11:32.4596847Z Contents: read
+2026-12-02T18:11:32.4597404Z Metadata: read
+2026-12-02T18:11:32.4597897Z ##[endgroup]
+2026-12-02T18:11:32.4600436Z Secret source: Actions
+2026-12-02T18:11:32.4601708Z Cache mode: write
+2026-12-02T18:11:32.4602568Z Prepare workflow directory
+2026-12-02T18:11:32.4990380Z Prepare all required actions
+2026-12-02T18:11:32.5062327Z Getting action download info
+2026-12-02T18:11:32.7837511Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-02T18:11:34.3613021Z Download action repository 'actions/setup-python@v5' (SHA:a26af69be951a213d495a4c3e4e4022e16d87065)
+2026-12-02T18:11:34.6422004Z Complete job name: test
+2026-12-02T18:11:34.7142197Z ##[group]Run actions/checkout@v4
+2026-12-02T18:11:34.7143720Z with:
+2026-12-02T18:11:34.7144864Z   repository: Eshan-07/pipelinepilot
+2026-12-02T18:11:34.7154166Z   token: ***
+2026-12-02T18:11:34.7155159Z   ssh-strict: true
+2026-12-02T18:11:34.7156159Z   ssh-user: git
+2026-12-02T18:11:34.7157264Z   persist-credentials: true
+2026-12-02T18:11:34.7158393Z   clean: true
+2026-12-02T18:11:34.7159425Z   sparse-checkout-cone-mode: true
+2026-12-02T18:11:34.7160638Z   fetch-depth: 1
+2026-12-02T18:11:34.7161949Z   fetch-tags: false
+2026-12-02T18:11:34.7162920Z   show-progress: true
+2026-12-02T18:11:34.7163764Z   lfs: false
+2026-12-02T18:11:34.7164532Z   submodules: false
+2026-12-02T18:11:34.7165321Z   set-safe-directory: true
+2026-12-02T18:11:34.7166254Z   allow-unsafe-pr-checkout: false
+2026-12-02T18:11:34.7167507Z ##[endgroup]
+2026-12-02T18:11:37.8459946Z Syncing repository: Eshan-07/pipelinepilot
+2026-12-02T18:11:37.8461423Z ##[group]Getting Git version info
+2026-12-02T18:11:37.8462069Z Working directory is '/home/runner/work/pipelinepilot/pipelinepilot'
+2026-12-02T18:11:37.8462773Z [command]/usr/bin/git version
+2026-12-02T18:11:38.0785561Z git version 2.56.1
+2026-12-02T18:11:38.0801394Z ##[endgroup]
+2026-12-02T18:11:38.0810551Z Temporarily overriding HOME='/home/runner/work/_temp/7b2d368f-a4aa-4b7c-b950-b3bb22e6208d' before making global git config changes
+2026-12-02T18:11:38.0811535Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-02T18:11:38.0814763Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/pipelinepilot/pipelinepilot
+2026-12-02T18:11:38.1189607Z Deleting the contents of '/home/runner/work/pipelinepilot/pipelinepilot'
+2026-12-02T18:11:38.1193899Z ##[group]Initializing the repository
+2026-12-02T18:11:38.1196937Z [command]/usr/bin/git init /home/runner/work/pipelinepilot/pipelinepilot
+2026-12-02T18:11:38.2218800Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-02T18:11:38.2219441Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-02T18:11:38.2220172Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-02T18:11:38.2220560Z hint: call:
+2026-12-02T18:11:38.2221011Z hint:
+2026-12-02T18:11:38.2221377Z hint: 	git config --global init.defaultBranch <name>
+2026-12-02T18:11:38.2221701Z hint:
+2026-12-02T18:11:38.2222063Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-02T18:11:38.2222518Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-02T18:11:38.2222898Z hint:
+2026-12-02T18:11:38.2223143Z hint: 	git branch -m <name>
+2026-12-02T18:11:38.2223425Z hint:
+2026-12-02T18:11:38.2223822Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-02T18:11:38.2236590Z Initialized empty Git repository in /home/runner/work/pipelinepilot/pipelinepilot/.git/
+2026-12-02T18:11:38.2244261Z [command]/usr/bin/git remote add origin https://github.com/Eshan-07/pipelinepilot
+2026-12-02T18:11:38.2291705Z ##[endgroup]
+2026-12-02T18:11:38.2292408Z ##[group]Disabling automatic garbage collection
+2026-12-02T18:11:38.2294627Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-02T18:11:38.2316464Z ##[endgroup]
+2026-12-02T18:11:38.2316914Z ##[group]Setting up auth
+2026-12-02T18:11:38.2321122Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-02T18:11:38.2348706Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-02T18:11:38.5743909Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-02T18:11:38.5780697Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-02T18:11:38.5941959Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-02T18:11:38.5982363Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-02T18:11:38.6099131Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-02T18:11:38.6123863Z ##[endgroup]
+2026-12-02T18:11:38.6124326Z ##[group]Fetching the repository
+2026-12-02T18:11:38.6137119Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +f80f34f5fc1d510fd95055e98fe5666fbef32355:refs/remotes/pull/10/merge
+2026-12-02T18:11:38.9377093Z From https://github.com/Eshan-07/pipelinepilot
+2026-12-02T18:11:38.9377786Z  * [new ref]         f80f34f5fc1d510fd95055e98fe5666fbef32355 -> pull/10/merge
+2026-12-02T18:11:38.9380612Z ##[endgroup]
+2026-12-02T18:11:38.9381359Z ##[group]Determining the checkout info
+2026-12-02T18:11:38.9382191Z ##[endgroup]
+2026-12-02T18:11:38.9401671Z [command]/usr/bin/git sparse-checkout disable
+2026-12-02T18:11:38.9482298Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-02T18:11:38.9488598Z ##[group]Checking out the ref
+2026-12-02T18:11:38.9492494Z [command]/usr/bin/git checkout --progress --force refs/remotes/pull/10/merge
+2026-12-02T18:11:38.9523829Z Note: switching to 'refs/remotes/pull/10/merge'.
+2026-12-02T18:11:38.9524147Z 
+2026-12-02T18:11:38.9524442Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-02T18:11:38.9525010Z changes and commit them, and you can discard any commits you make in this
+2026-12-02T18:11:38.9525430Z state without impacting any branches by switching back to a branch.
+2026-12-02T18:11:38.9525668Z 
+2026-12-02T18:11:38.9525826Z If you want to create a new branch to retain commits you create, you may
+2026-12-02T18:11:38.9526215Z do so (now or later) by using -c with the switch command. Example:
+2026-12-02T18:11:38.9526455Z 
+2026-12-02T18:11:38.9526604Z   git switch -c <new-branch-name>
+2026-12-02T18:11:38.9526908Z 
+2026-12-02T18:11:38.9527032Z Or undo this operation with:
+2026-12-02T18:11:38.9527197Z 
+2026-12-02T18:11:38.9527313Z   git switch -
+2026-12-02T18:11:38.9527449Z 
+2026-12-02T18:11:38.9527623Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-02T18:11:38.9527877Z 
+2026-12-02T18:11:38.9528137Z HEAD is now at f80f34f Merge 3437ade7ac867bb2f97db8498703a3a597401d49 into 8ce8f5c1c40926856b99e3583abbcade4a848242
+2026-12-02T18:11:38.9536489Z ##[endgroup]
+2026-12-02T18:11:38.9565715Z [command]/usr/bin/git log -1 --format=%H
+2026-12-02T18:11:38.9583918Z f80f34f5fc1d510fd95055e98fe5666fbef32355
+2026-12-02T18:11:38.9793101Z ##[group]Run actions/setup-python@v5
+2026-12-02T18:11:38.9793396Z with:
+2026-12-02T18:11:38.9793610Z   python-version: 3.12
+2026-12-02T18:11:38.9793825Z   cache: pip
+2026-12-02T18:11:38.9794097Z   cache-dependency-path: sample-app/requirements*.txt
+2026-12-02T18:11:38.9794387Z   check-latest: false
+2026-12-02T18:11:38.9796220Z   token: ***
+2026-12-02T18:11:38.9796477Z   update-environment: true
+2026-12-02T18:11:38.9796728Z   allow-prereleases: false
+2026-12-02T18:11:38.9796963Z   freethreaded: false
+2026-12-02T18:11:38.9797258Z ##[endgroup]
+2026-12-02T18:11:39.0804987Z ##[group]Installed versions
+2026-12-02T18:11:39.3637133Z (node:2231) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-02T18:11:39.3637942Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-02T18:11:39.3638408Z Successfully set up CPython (3.12.16)
+2026-12-02T18:11:39.3639006Z ##[endgroup]
+2026-12-02T18:11:39.4487665Z [command]/opt/hostedtoolcache/Python/3.12.16/x64/bin/pip cache dir
+2026-12-02T18:11:42.5377165Z /home/runner/.cache/pip
+2026-12-02T18:11:42.6426940Z Cache hit for: setup-python-Linux-x64-24.04-Ubuntu-python-3.12.16-pip-8f5cf2da36ed2f43b9865cfcce850d3dc0e589773bb532c6441491fe28b6dde0
+2026-12-02T18:11:42.6538586Z (node:2231) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-02T18:11:42.7845456Z Received 6557377 of 6557377 (100.0%), 61.3 MBs/sec
+2026-12-02T18:11:42.7846080Z Cache Size: ~6 MB (6557377 B)
+2026-12-02T18:11:42.7863704Z [command]/usr/bin/tar -xf /home/runner/work/_temp/d58b6e5d-4a73-4e8e-b543-c12c3c1532ad/cache.tzst -P -C /home/runner/work/pipelinepilot/pipelinepilot --use-compress-program unzstd
+2026-12-02T18:11:42.7983736Z Cache restored successfully
+2026-12-02T18:11:42.7988350Z Cache restored from key: setup-python-Linux-x64-24.04-Ubuntu-python-3.12.16-pip-4d3a83f7817fc35d68943bbd2a7de78c552f943d0a5675ca12c64e30bc167cfe
+2026-12-02T18:11:42.8097299Z ##[group]Run pip install -r requirements-dev.txt
+2026-12-02T18:11:42.8097704Z [36;1mpip install -r requirements-dev.txt[0m
+2026-12-02T18:11:43.4158434Z shell: /usr/bin/bash -e {0}
+2026-12-02T18:11:43.4158772Z env:
+2026-12-02T18:11:43.4159109Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-02T18:11:43.4159552Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-02T18:11:43.4159921Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-02T18:11:43.4160387Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-02T18:11:43.4160802Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-02T18:11:43.4161581Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-02T18:11:43.4161949Z ##[endgroup]
+2026-12-02T18:11:44.8522222Z ERROR: Could not find a version that satisfies the requirement fastapi==0.999.0 (from versions: 0.1.0, 0.1.2, 0.1.3, 0.1.4, 0.1.5, 0.1.6, 0.1.7, 0.1.8, 0.1.9, 0.1.10, 0.1.11, 0.1.12, 0.1.13, 0.1.14, 0.1.15, 0.1.16, 0.1.17, 0.1.18, 0.1.19, 0.2.0, 0.2.1, 0.3.0, 0.4.0, 0.5.0, 0.5.1, 0.6.0, 0.6.1, 0.6.2, 0.6.3, 0.6.4, 0.7.0, 0.7.1, 0.8.0, 0.9.0, 0.9.1, 0.10.0, 0.10.1, 0.10.2, 0.11.0, 0.12.0, 0.12.1, 0.13.0, 0.14.0, 0.15.0, 0.16.0, 0.17.0, 0.18.0, 0.19.0, 0.20.0, 0.20.1, 0.21.0, 0.22.0, 0.23.0, 0.24.0, 0.25.0, 0.26.0, 0.27.0, 0.27.1, 0.27.2, 0.28.0, 0.29.0, 0.29.1, 0.30.0, 0.30.1, 0.31.0, 0.32.0, 0.33.0, 0.34.0, 0.35.0, 0.36.0, 0.37.0, 0.38.0, 0.38.1, 0.39.0, 0.40.0, 0.41.0, 0.42.0, 0.43.0, 0.44.0, 0.44.1, 0.45.0, 0.46.0, 0.47.0, 0.47.1, 0.48.0, 0.49.0, 0.49.1, 0.49.2, 0.50.0, 0.51.0, 0.52.0, 0.53.0, 0.53.1, 0.53.2, 0.54.0, 0.54.1, 0.54.2, 0.55.0, 0.55.1, 0.56.0, 0.56.1, 0.57.0, 0.58.0, 0.58.1, 0.59.0, 0.60.0, 0.60.1, 0.60.2, 0.61.0, 0.61.1, 0.61.2, 0.62.0, 0.63.0, 0.64.0, 0.65.0, 0.65.1, 0.65.2, 0.65.3, 0.66.0, 0.66.1, 0.67.0, 0.68.0, 0.68.1, 0.68.2, 0.69.0, 0.70.0, 0.70.1, 0.71.0, 0.72.0, 0.73.0, 0.74.0, 0.74.1, 0.75.0, 0.75.1, 0.75.2, 0.76.0, 0.77.0, 0.77.1, 0.78.0, 0.79.0, 0.79.1, 0.80.0, 0.81.0, 0.82.0, 0.83.0, 0.84.0, 0.85.0, 0.85.1, 0.85.2, 0.86.0, 0.87.0, 0.88.0, 0.89.0, 0.89.1, 0.90.0, 0.90.1, 0.91.0, 0.92.0, 0.93.0, 0.94.0, 0.94.1, 0.95.0, 0.95.1, 0.95.2, 0.96.0, 0.96.1, 0.97.0, 0.98.0, 0.99.0, 0.99.1, 0.100.0b1, 0.100.0b2, 0.100.0b3, 0.100.0, 0.100.1, 0.101.0, 0.101.1, 0.102.0, 0.103.0, 0.103.1, 0.103.2, 0.104.0, 0.104.1, 0.105.0, 0.106.0, 0.107.0, 0.108.0, 0.109.0, 0.109.1, 0.109.2, 0.110.0, 0.110.1, 0.110.2, 0.110.3.dev1, 0.110.3.dev2, 0.110.3, 0.111.0.dev1, 0.111.0, 0.111.1, 0.112.0, 0.112.1, 0.112.2, 0.112.3, 0.112.4, 0.113.0, 0.114.0, 0.114.1, 0.114.2, 0.115.0, 0.115.1, 0.115.2, 0.115.3, 0.115.4, 0.115.5, 0.115.6, 0.115.7, 0.115.8, 0.115.9, 0.115.10, 0.115.11, 0.115.12, 0.115.13, 0.115.14, 0.116.0, 0.116.1, 0.116.2, 0.117.0, 0.117.1, 0.118.0, 0.118.1, 0.118.2, 0.118.3, 0.119.0, 0.119.1, 0.120.0, 0.120.1, 0.120.2, 0.120.3, 0.120.4, 0.121.0, 0.121.1, 0.121.2, 0.121.3, 0.122.0, 0.122.1, 0.123.0, 0.123.1, 0.123.2, 0.123.3, 0.123.4, 0.123.5, 0.123.6, 0.123.7, 0.123.8, 0.123.9, 0.123.10, 0.124.0, 0.124.1, 0.124.2, 0.124.3, 0.124.4, 0.125.0, 0.126.0, 0.127.0, 0.127.1, 0.128.0, 0.128.1, 0.128.2, 0.128.3, 0.128.4, 0.128.5, 0.128.6, 0.128.7, 0.128.8, 0.129.0, 0.129.1, 0.129.2, 0.130.0, 0.131.0, 0.132.0, 0.132.1, 0.133.0, 0.133.1, 0.134.0, 0.135.0, 0.135.1, 0.135.2, 0.135.3, 0.135.4, 0.136.0, 0.136.1, 0.136.3, 0.137.0, 0.137.1, 0.137.2, 0.138.0, 0.138.1, 0.138.2, 0.139.0, 0.139.1, 0.139.2, 0.140.0, 0.140.1, 0.140.2, 0.140.3, 0.140.4, 0.140.5, 0.140.6, 0.140.7, 0.140.8, 0.140.9, 0.140.10, 0.140.11, 0.140.12, 0.140.13, 0.141.0, 0.141.1, 0.142.0, 0.142.1, 0.142.2, 0.142.3, 0.142.4, 0.143.0, 0.143.1, 0.143.2, 0.143.3, 0.143.4, 0.143.5, 0.144.0, 0.145.0, 0.146.0, 0.147.0, 0.148.0, 0.149.0, 0.150.0, 0.151.0, 0.152.0, 0.153.0, 0.154.0, 0.155.0, 0.156.0, 0.156.1, 0.156.2, 0.156.3, 0.156.4, 0.156.5, 0.156.6, 0.156.7, 0.156.8, 0.157.0, 0.158.0, 0.158.1, 0.158.2, 0.159.0, 0.159.1, 0.160.0, 0.161.0, 0.161.1, 0.162.0, 0.162.1, 0.162.2, 0.162.3, 0.162.4, 0.162.5, 0.162.6, 0.162.7, 0.163.0, 0.163.1, 0.163.2, 0.164.0, 0.165.0)
+2026-12-02T18:11:44.8527313Z ERROR: No matching distribution found for fastapi==0.999.0
+2026-12-02T18:11:44.8913421Z ##[error]Process completed with exit code 1.
+2026-12-02T18:11:44.9032884Z Post job cleanup.
+2026-12-02T18:11:44.9674239Z [command]/usr/bin/git version
+2026-12-02T18:11:44.9695901Z git version 2.56.1
+2026-12-02T18:11:44.9719881Z Temporarily overriding HOME='/home/runner/work/_temp/b01b5249-200e-4176-87f7-ac22f0ccd4e8' before making global git config changes
+2026-12-02T18:11:44.9721292Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-02T18:11:44.9725069Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/pipelinepilot/pipelinepilot
+2026-12-02T18:11:44.9751588Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-02T18:11:44.9774835Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-02T18:11:44.9939751Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-02T18:11:44.9968409Z http.https://github.com/.extraheader
+2026-12-02T18:11:44.9976670Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-02T18:11:44.9998330Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-02T18:11:45.0172575Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-02T18:11:45.0197567Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-02T18:11:45.0495717Z Cleaning up orphan processes
+2026-12-02T18:11:45.0744195Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-python@v5. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

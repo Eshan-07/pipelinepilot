@@ -5,7 +5,7 @@ Do this honestly, without any AI help.
 
 | Scenario | Root cause (my words) | Fix | Minutes to diagnose |
 |----------|-----------------------|-----|---------------------|
-| bad-dependency |  |  |  |
+| bad-dependency | fastapi==0.999.0 does not exist on PyPI, so pip install failed | Pin back to last working version 0.115.6 (I first guessed 0.1.x, which exists but is ancient) | 3 |
 | broken-dockerfile |  |  |  |
 | failing-test |  |  |  |
 | missing-env |  |  |  |
