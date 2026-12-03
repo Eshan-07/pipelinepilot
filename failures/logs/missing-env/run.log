@@ -1,0 +1,1335 @@
+2026-12-03T13:43:01.8879517Z Current runner version: '2.338.2'
+2026-12-03T13:43:01.8915956Z ##[group]Runner Image Provisioner
+2026-12-03T13:43:01.8917407Z Hosted Compute Agent
+2026-12-03T13:43:01.8918644Z Version: 20261111.635
+2026-12-03T13:43:01.8919825Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-03T13:43:01.8921155Z Build Date: 2026-11-11T01:49:01Z
+2026-12-03T13:43:01.8922789Z Worker ID: {07612964-2632-4c88-aa98-c401e503eae5}
+2026-12-03T13:43:01.8924109Z Region: eastus2
+2026-12-03T13:43:01.8925264Z Cloud: Azure
+2026-12-03T13:43:01.8926314Z ##[endgroup]
+2026-12-03T13:43:01.8928751Z ##[group]Operating System
+2026-12-03T13:43:01.8930039Z Ubuntu
+2026-12-03T13:43:01.8931000Z 24.04.5
+2026-12-03T13:43:01.8932219Z LTS
+2026-12-03T13:43:01.8933358Z ##[endgroup]
+2026-12-03T13:43:01.8934341Z ##[group]Runner Image
+2026-12-03T13:43:01.8935442Z Image: ubuntu-24.04
+2026-12-03T13:43:01.8936477Z Version: 20261129.29.1
+2026-12-03T13:43:01.8938720Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-03T13:43:01.8941690Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-03T13:43:01.8943786Z ##[endgroup]
+2026-12-03T13:43:01.8945905Z ##[group]GITHUB_TOKEN Permissions
+2026-12-03T13:43:01.8948997Z Contents: read
+2026-12-03T13:43:01.8950031Z Metadata: read
+2026-12-03T13:43:01.8950966Z ##[endgroup]
+2026-12-03T13:43:01.8954816Z Secret source: Actions
+2026-12-03T13:43:01.8955823Z Cache mode: write
+2026-12-03T13:43:01.8956916Z Prepare workflow directory
+2026-12-03T13:43:01.9439616Z Prepare all required actions
+2026-12-03T13:43:01.9542390Z Getting action download info
+2026-12-03T13:43:02.2714925Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-03T13:43:02.3777588Z Download action repository 'docker/setup-buildx-action@v3' (SHA:8d2750c68a42422c14e847fe6c8ac0403b4cbd6f)
+2026-12-03T13:43:02.6346326Z Download action repository 'docker/build-push-action@v6' (SHA:10e90e3645eae34f1e60eeb005ba3a3d33f178e8)
+2026-12-03T13:43:03.0053475Z Complete job name: docker-build
+2026-12-03T13:43:03.1088273Z ##[group]Run actions/checkout@v4
+2026-12-03T13:43:03.1089690Z with:
+2026-12-03T13:43:03.1090562Z   repository: Eshan-07/pipelinepilot
+2026-12-03T13:43:03.1099242Z   token: ***
+2026-12-03T13:43:03.1100098Z   ssh-strict: true
+2026-12-03T13:43:03.1100971Z   ssh-user: git
+2026-12-03T13:43:03.1101848Z   persist-credentials: true
+2026-12-03T13:43:03.1102927Z   clean: true
+2026-12-03T13:43:03.1103816Z   sparse-checkout-cone-mode: true
+2026-12-03T13:43:03.1104858Z   fetch-depth: 1
+2026-12-03T13:43:03.1105717Z   fetch-tags: false
+2026-12-03T13:43:03.1106612Z   show-progress: true
+2026-12-03T13:43:03.1107507Z   lfs: false
+2026-12-03T13:43:03.1108325Z   submodules: false
+2026-12-03T13:43:03.1109219Z   set-safe-directory: true
+2026-12-03T13:43:03.1110235Z   allow-unsafe-pr-checkout: false
+2026-12-03T13:43:03.1111554Z ##[endgroup]
+2026-12-03T13:43:03.3603764Z Syncing repository: Eshan-07/pipelinepilot
+2026-12-03T13:43:03.3608304Z ##[group]Getting Git version info
+2026-12-03T13:43:03.3611303Z Working directory is '/home/runner/work/pipelinepilot/pipelinepilot'
+2026-12-03T13:43:03.3615370Z [command]/usr/bin/git version
+2026-12-03T13:43:03.3680750Z git version 2.56.1
+2026-12-03T13:43:03.3706253Z ##[endgroup]
+2026-12-03T13:43:03.3726533Z Temporarily overriding HOME='/home/runner/work/_temp/c45d0600-a4fd-4379-b6c9-3780b4e51a4e' before making global git config changes
+2026-12-03T13:43:03.3731697Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-03T13:43:03.3736449Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/pipelinepilot/pipelinepilot
+2026-12-03T13:43:03.3783482Z Deleting the contents of '/home/runner/work/pipelinepilot/pipelinepilot'
+2026-12-03T13:43:03.3792545Z ##[group]Initializing the repository
+2026-12-03T13:43:03.3795359Z [command]/usr/bin/git init /home/runner/work/pipelinepilot/pipelinepilot
+2026-12-03T13:43:03.3904345Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-03T13:43:03.3908929Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-03T13:43:03.3913138Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-03T13:43:03.3916264Z hint: call:
+2026-12-03T13:43:03.3918064Z hint:
+2026-12-03T13:43:03.3920168Z hint: 	git config --global init.defaultBranch <name>
+2026-12-03T13:43:03.3923777Z hint:
+2026-12-03T13:43:03.3926309Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-03T13:43:03.3929277Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-03T13:43:03.3932742Z hint:
+2026-12-03T13:43:03.3934629Z hint: 	git branch -m <name>
+2026-12-03T13:43:03.3936631Z hint:
+2026-12-03T13:43:03.3939492Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-03T13:43:03.3943914Z Initialized empty Git repository in /home/runner/work/pipelinepilot/pipelinepilot/.git/
+2026-12-03T13:43:03.3951183Z [command]/usr/bin/git remote add origin https://github.com/Eshan-07/pipelinepilot
+2026-12-03T13:43:03.3977917Z ##[endgroup]
+2026-12-03T13:43:03.3981111Z ##[group]Disabling automatic garbage collection
+2026-12-03T13:43:03.3984086Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-03T13:43:03.4042985Z ##[endgroup]
+2026-12-03T13:43:03.4045338Z ##[group]Setting up auth
+2026-12-03T13:43:03.4049938Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-03T13:43:03.4100514Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-03T13:43:03.4500271Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-03T13:43:03.4539286Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-03T13:43:03.4821728Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-03T13:43:03.4887208Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-03T13:43:03.5161708Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-03T13:43:03.5212162Z ##[endgroup]
+2026-12-03T13:43:03.5214034Z ##[group]Fetching the repository
+2026-12-03T13:43:03.5227065Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +98b39a83de5c7d62d5900d6963caeb809c242e15:refs/remotes/pull/13/merge
+2026-12-03T13:43:03.7370927Z From https://github.com/Eshan-07/pipelinepilot
+2026-12-03T13:43:03.7373448Z  * [new ref]         98b39a83de5c7d62d5900d6963caeb809c242e15 -> pull/13/merge
+2026-12-03T13:43:03.7378354Z ##[endgroup]
+2026-12-03T13:43:03.7380156Z ##[group]Determining the checkout info
+2026-12-03T13:43:03.7383198Z ##[endgroup]
+2026-12-03T13:43:03.7391502Z [command]/usr/bin/git sparse-checkout disable
+2026-12-03T13:43:03.7464230Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-03T13:43:03.7523177Z ##[group]Checking out the ref
+2026-12-03T13:43:03.7526300Z [command]/usr/bin/git checkout --progress --force refs/remotes/pull/13/merge
+2026-12-03T13:43:03.7588450Z Note: switching to 'refs/remotes/pull/13/merge'.
+2026-12-03T13:43:03.7589966Z 
+2026-12-03T13:43:03.7591029Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-03T13:43:03.7593586Z changes and commit them, and you can discard any commits you make in this
+2026-12-03T13:43:03.7595766Z state without impacting any branches by switching back to a branch.
+2026-12-03T13:43:03.7597111Z 
+2026-12-03T13:43:03.7598373Z If you want to create a new branch to retain commits you create, you may
+2026-12-03T13:43:03.7600855Z do so (now or later) by using -c with the switch command. Example:
+2026-12-03T13:43:03.7602517Z 
+2026-12-03T13:43:03.7603238Z   git switch -c <new-branch-name>
+2026-12-03T13:43:03.7604034Z 
+2026-12-03T13:43:03.7604754Z Or undo this operation with:
+2026-12-03T13:43:03.7605444Z 
+2026-12-03T13:43:03.7606055Z   git switch -
+2026-12-03T13:43:03.7606593Z 
+2026-12-03T13:43:03.7607637Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-03T13:43:03.7608826Z 
+2026-12-03T13:43:03.7610421Z HEAD is now at 98b39a8 Merge ab059b2e97b83292069ce3747494b44adebd6d59 into dd1232d19fecea7d800b1c31908702b9583d95f0
+2026-12-03T13:43:03.7615176Z ##[endgroup]
+2026-12-03T13:43:03.7648659Z [command]/usr/bin/git log -1 --format=%H
+2026-12-03T13:43:03.7682799Z 98b39a83de5c7d62d5900d6963caeb809c242e15
+2026-12-03T13:43:03.8110053Z ##[group]Run docker/setup-buildx-action@v3
+2026-12-03T13:43:03.8111220Z with:
+2026-12-03T13:43:03.8112208Z   driver: docker-container
+2026-12-03T13:43:03.8113169Z   use: true
+2026-12-03T13:43:03.8114025Z   keep-state: false
+2026-12-03T13:43:03.8114913Z   cache-binary: true
+2026-12-03T13:43:03.8115812Z   cleanup: true
+2026-12-03T13:43:03.8116661Z   install: false
+2026-12-03T13:43:03.8117509Z ##[endgroup]
+2026-12-03T13:43:04.1047142Z (node:2346) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-03T13:43:04.1102997Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-03T13:43:04.1110242Z ##[group]Docker info
+2026-12-03T13:43:04.1140765Z [command]/usr/bin/docker version
+2026-12-03T13:43:04.2025962Z Client: Docker Engine - Community
+2026-12-03T13:43:04.2028808Z  Version:           28.0.4
+2026-12-03T13:43:04.2030545Z  API version:       1.48
+2026-12-03T13:43:04.2032593Z  Go version:        go1.23.7
+2026-12-03T13:43:04.2034334Z  Git commit:        b8034c0
+2026-12-03T13:43:04.2036122Z  Built:             Tue Mar 25 15:07:16 2025
+2026-12-03T13:43:04.2038081Z  OS/Arch:           linux/amd64
+2026-12-03T13:43:04.2039881Z  Context:           default
+2026-12-03T13:43:04.2040958Z 
+2026-12-03T13:43:04.2041722Z Server: Docker Engine - Community
+2026-12-03T13:43:04.2043934Z  Engine:
+2026-12-03T13:43:04.2045000Z   Version:          28.0.4
+2026-12-03T13:43:04.2046625Z   API version:      1.48 (minimum version 1.24)
+2026-12-03T13:43:04.2048171Z   Go version:       go1.23.7
+2026-12-03T13:43:04.2049434Z   Git commit:       6430e49
+2026-12-03T13:43:04.2050662Z   Built:            Tue Mar 25 15:07:16 2025
+2026-12-03T13:43:04.2052498Z   OS/Arch:          linux/amd64
+2026-12-03T13:43:04.2060418Z   Experimental:     false
+2026-12-03T13:43:04.2062330Z  containerd:
+2026-12-03T13:43:04.2063855Z   Version:          v2.4.2
+2026-12-03T13:43:04.2065862Z   GitCommit:        b7a25261e029d68978bbf290df0a62fc819b3c51
+2026-12-03T13:43:04.2068110Z  runc:
+2026-12-03T13:43:04.2069517Z   Version:          1.5.3
+2026-12-03T13:43:04.2071214Z   GitCommit:        v1.5.3-0-g46365c62
+2026-12-03T13:43:04.2073311Z  docker-init:
+2026-12-03T13:43:04.2074892Z   Version:          0.19.0
+2026-12-03T13:43:04.2076575Z   GitCommit:        de40ad0
+2026-12-03T13:43:04.2095471Z [command]/usr/bin/docker info
+2026-12-03T13:43:04.4211778Z Client: Docker Engine - Community
+2026-12-03T13:43:04.4214817Z  Version:    28.0.4
+2026-12-03T13:43:04.4216973Z  Context:    default
+2026-12-03T13:43:04.4218972Z  Debug Mode: false
+2026-12-03T13:43:04.4221190Z  Plugins:
+2026-12-03T13:43:04.4223357Z   buildx: Docker Buildx (Docker Inc.)
+2026-12-03T13:43:04.4225843Z     Version:  v0.39.1
+2026-12-03T13:43:04.4228383Z     Path:     /usr/libexec/docker/cli-plugins/docker-buildx
+2026-12-03T13:43:04.4231216Z   compose: Docker Compose (Docker Inc.)
+2026-12-03T13:43:04.4233897Z     Version:  v2.38.2
+2026-12-03T13:43:04.4236384Z     Path:     /usr/libexec/docker/cli-plugins/docker-compose
+2026-12-03T13:43:04.4238358Z 
+2026-12-03T13:43:04.4239316Z Server:
+2026-12-03T13:43:04.4241227Z  Containers: 0
+2026-12-03T13:43:04.4243648Z   Running: 0
+2026-12-03T13:43:04.4246111Z   Paused: 0
+2026-12-03T13:43:04.4248738Z   Stopped: 0
+2026-12-03T13:43:04.4250658Z  Images: 6
+2026-12-03T13:43:04.4253016Z  Server Version: 28.0.4
+2026-12-03T13:43:04.4255333Z  Storage Driver: overlay2
+2026-12-03T13:43:04.4257858Z   Backing Filesystem: extfs
+2026-12-03T13:43:04.4260332Z   Supports d_type: true
+2026-12-03T13:43:04.4262901Z   Using metacopy: false
+2026-12-03T13:43:04.4265322Z   Native Overlay Diff: false
+2026-12-03T13:43:04.4267934Z   userxattr: false
+2026-12-03T13:43:04.4270462Z  Logging Driver: json-file
+2026-12-03T13:43:04.4273261Z  Cgroup Driver: systemd
+2026-12-03T13:43:04.4275758Z  Cgroup Version: 2
+2026-12-03T13:43:04.4277840Z  Plugins:
+2026-12-03T13:43:04.4280040Z   Volume: local
+2026-12-03T13:43:04.4282715Z   Network: bridge host ipvlan macvlan null overlay
+2026-12-03T13:43:04.4286824Z   Log: awslogs fluentd gcplogs gelf journald json-file local splunk syslog
+2026-12-03T13:43:04.4289881Z  Swarm: inactive
+2026-12-03T13:43:04.4292656Z  Runtimes: io.containerd.runc.v2 runc
+2026-12-03T13:43:04.4295125Z  Default Runtime: runc
+2026-12-03T13:43:04.4297624Z  Init Binary: docker-init
+2026-12-03T13:43:04.4300180Z  containerd version: b7a25261e029d68978bbf290df0a62fc819b3c51
+2026-12-03T13:43:04.4303271Z  runc version: v1.5.3-0-g46365c62
+2026-12-03T13:43:04.4305393Z  init version: de40ad0
+2026-12-03T13:43:04.4307399Z  Security Options:
+2026-12-03T13:43:04.4309180Z   apparmor
+2026-12-03T13:43:04.4310934Z   seccomp
+2026-12-03T13:43:04.4312822Z    Profile: builtin
+2026-12-03T13:43:04.4314690Z   cgroupns
+2026-12-03T13:43:04.4316322Z  Kernel Version: 7.0.0-1020-azure
+2026-12-03T13:43:04.4318605Z  Operating System: Ubuntu 24.04.5 LTS
+2026-12-03T13:43:04.4320506Z  OSType: linux
+2026-12-03T13:43:04.4321931Z  Architecture: x86_64
+2026-12-03T13:43:04.4323638Z  CPUs: 4
+2026-12-03T13:43:04.4324968Z  Total Memory: 15.61GiB
+2026-12-03T13:43:04.4326544Z  Name: runnervmdxvd2
+2026-12-03T13:43:04.4328128Z  ID: f5c8a4f0-e844-4a68-8e0e-aef6d6f4d520
+2026-12-03T13:43:04.4330052Z  Docker Root Dir: /var/lib/docker
+2026-12-03T13:43:04.4331784Z  Debug Mode: false
+2026-12-03T13:43:04.4333515Z  Username: githubactions
+2026-12-03T13:43:04.4335100Z  Experimental: false
+2026-12-03T13:43:04.4336602Z  Insecure Registries:
+2026-12-03T13:43:04.4342313Z   ::1/128
+2026-12-03T13:43:04.4343752Z   127.0.0.0/8
+2026-12-03T13:43:04.4345195Z  Live Restore Enabled: false
+2026-12-03T13:43:04.4346246Z 
+2026-12-03T13:43:04.4347956Z ##[endgroup]
+2026-12-03T13:43:04.5181684Z ##[group]Buildx version
+2026-12-03T13:43:04.5211294Z [command]/usr/bin/docker buildx version
+2026-12-03T13:43:04.5914122Z github.com/docker/buildx v0.39.1 334b63fe2bb0f0e89a8fd067704a0d113f57ec25
+2026-12-03T13:43:04.5957294Z ##[endgroup]
+2026-12-03T13:43:04.6154114Z ##[group]Inspecting default docker context
+2026-12-03T13:43:04.6328227Z [
+2026-12-03T13:43:04.6328868Z   {
+2026-12-03T13:43:04.6329484Z     "Name": "default",
+2026-12-03T13:43:04.6330220Z     "Metadata": {},
+2026-12-03T13:43:04.6330914Z     "Endpoints": {
+2026-12-03T13:43:04.6331532Z       "docker": {
+2026-12-03T13:43:04.6332442Z         "Host": "unix:///var/run/docker.sock",
+2026-12-03T13:43:04.6333331Z         "SkipTLSVerify": false
+2026-12-03T13:43:04.6334043Z       }
+2026-12-03T13:43:04.6334596Z     },
+2026-12-03T13:43:04.6335226Z     "TLSMaterial": {},
+2026-12-03T13:43:04.6335895Z     "Storage": {
+2026-12-03T13:43:04.6336558Z       "MetadataPath": "<IN MEMORY>",
+2026-12-03T13:43:04.6337320Z       "TLSPath": "<IN MEMORY>"
+2026-12-03T13:43:04.6338031Z     }
+2026-12-03T13:43:04.6338615Z   }
+2026-12-03T13:43:04.6339198Z ]
+2026-12-03T13:43:04.6340327Z ##[endgroup]
+2026-12-03T13:43:04.6341445Z ##[group]Creating a new builder instance
+2026-12-03T13:43:04.7815599Z [command]/usr/bin/docker buildx create --name builder-b1073353-852e-4837-9c1f-783cbb388a06 --driver docker-container --buildkitd-flags --allow-insecure-entitlement security.insecure --allow-insecure-entitlement network.host --use
+2026-12-03T13:43:04.8603441Z builder-b1073353-852e-4837-9c1f-783cbb388a06
+2026-12-03T13:43:04.8666334Z ##[endgroup]
+2026-12-03T13:43:04.8667606Z ##[group]Booting builder
+2026-12-03T13:43:04.8714644Z [command]/usr/bin/docker buildx inspect --bootstrap --builder builder-b1073353-852e-4837-9c1f-783cbb388a06
+2026-12-03T13:43:04.9425872Z #1 [internal] booting buildkit
+2026-12-03T13:43:05.0933608Z #1 pulling image moby/buildkit:buildx-stable-1
+2026-12-03T13:43:07.1105938Z #1 pulling image moby/buildkit:buildx-stable-1 2.2s done
+2026-12-03T13:43:07.2630898Z #1 creating container buildx_buildkit_builder-b1073353-852e-4837-9c1f-783cbb388a060
+2026-12-03T13:43:07.5105206Z #1 creating container buildx_buildkit_builder-b1073353-852e-4837-9c1f-783cbb388a060 0.4s done
+2026-12-03T13:43:07.5472490Z #1 DONE 2.6s
+2026-12-03T13:43:07.5807691Z Name:          builder-b1073353-852e-4837-9c1f-783cbb388a06
+2026-12-03T13:43:07.5808426Z Driver:        docker-container
+2026-12-03T13:43:07.5809570Z Last Activity: 2026-12-03 13:43:04 +0000 UTC
+2026-12-03T13:43:07.5810010Z 
+2026-12-03T13:43:07.5810188Z Nodes:
+2026-12-03T13:43:07.5810664Z Name:                  builder-b1073353-852e-4837-9c1f-783cbb388a060
+2026-12-03T13:43:07.5811335Z Endpoint:              unix:///var/run/docker.sock
+2026-12-03T13:43:07.5814477Z Status:                running
+2026-12-03T13:43:07.5815508Z BuildKit daemon flags: --allow-insecure-entitlement security.insecure --allow-insecure-entitlement network.host
+2026-12-03T13:43:07.5816519Z BuildKit version:      v0.35.1
+2026-12-03T13:43:07.5817170Z Platforms:             linux/amd64, linux/amd64/v2, linux/amd64/v3, linux/386
+2026-12-03T13:43:07.5817927Z Labels:
+2026-12-03T13:43:07.5843453Z  org.mobyproject.buildkit.worker.executor:         oci
+2026-12-03T13:43:07.5850872Z  org.mobyproject.buildkit.worker.hostname:         0c3d33213cf0
+2026-12-03T13:43:07.5851963Z  org.mobyproject.buildkit.worker.network:          host
+2026-12-03T13:43:07.5853446Z  org.mobyproject.buildkit.worker.oci.process-mode: sandbox
+2026-12-03T13:43:07.5854544Z  org.mobyproject.buildkit.worker.selinux.enabled:  false
+2026-12-03T13:43:07.5856123Z  org.mobyproject.buildkit.worker.snapshotter:      overlayfs
+2026-12-03T13:43:07.5857096Z GC Policy rule#0:
+2026-12-03T13:43:07.5857694Z  All:            false
+2026-12-03T13:43:07.5858258Z  Filters:        type==source.local type==exec.cachemount type==source.git.checkout
+2026-12-03T13:43:07.5858729Z  Keep Duration:  48h0m0s
+2026-12-03T13:43:07.5859104Z  Max Used Space: 488.3MiB
+2026-12-03T13:43:07.5859373Z GC Policy rule#1:
+2026-12-03T13:43:07.5859604Z  All:            false
+2026-12-03T13:43:07.5860013Z  Keep Duration:  1440h0m0s
+2026-12-03T13:43:07.5860277Z  Reserved Space: 9.313GiB
+2026-12-03T13:43:07.5860635Z  Max Used Space: 93.13GiB
+2026-12-03T13:43:07.5861051Z  Min Free Space: 27.01GiB
+2026-12-03T13:43:07.5861498Z GC Policy rule#2:
+2026-12-03T13:43:07.5861869Z  All:            false
+2026-12-03T13:43:07.5862512Z  Reserved Space: 9.313GiB
+2026-12-03T13:43:07.5862947Z  Max Used Space: 93.13GiB
+2026-12-03T13:43:07.5863378Z  Min Free Space: 27.01GiB
+2026-12-03T13:43:07.5863771Z GC Policy rule#3:
+2026-12-03T13:43:07.5864153Z  All:            true
+2026-12-03T13:43:07.5864574Z  Reserved Space: 9.313GiB
+2026-12-03T13:43:07.5865057Z  Max Used Space: 93.13GiB
+2026-12-03T13:43:07.5865490Z  Min Free Space: 27.01GiB
+2026-12-03T13:43:07.5884358Z ##[endgroup]
+2026-12-03T13:43:07.6974707Z ##[group]Inspect builder
+2026-12-03T13:43:07.7020162Z {
+2026-12-03T13:43:07.7020531Z   "nodes": [
+2026-12-03T13:43:07.7020859Z     {
+2026-12-03T13:43:07.7021299Z       "name": "builder-b1073353-852e-4837-9c1f-783cbb388a060",
+2026-12-03T13:43:07.7021943Z       "endpoint": "unix:///var/run/docker.sock",
+2026-12-03T13:43:07.7022632Z       "status": "running",
+2026-12-03T13:43:07.7023566Z       "buildkitd-flags": "--allow-insecure-entitlement security.insecure --allow-insecure-entitlement network.host",
+2026-12-03T13:43:07.7024382Z       "buildkit": "v0.35.1",
+2026-12-03T13:43:07.7024757Z       "platforms": "linux/amd64,linux/amd64/v2,linux/amd64/v3,linux/386",
+2026-12-03T13:43:07.7025118Z       "features": {
+2026-12-03T13:43:07.7025436Z         "Automatically load images to the Docker Engine image store": true,
+2026-12-03T13:43:07.7026165Z         "Cache export": true,
+2026-12-03T13:43:07.7026429Z         "Direct push": true,
+2026-12-03T13:43:07.7026699Z         "Docker exporter": true,
+2026-12-03T13:43:07.7026966Z         "Multi-platform build": true,
+2026-12-03T13:43:07.7027240Z         "OCI exporter": true
+2026-12-03T13:43:07.7027484Z       },
+2026-12-03T13:43:07.7027823Z       "labels": {
+2026-12-03T13:43:07.7028107Z         "org.mobyproject.buildkit.worker.executor": "oci",
+2026-12-03T13:43:07.7028587Z         "org.mobyproject.buildkit.worker.hostname": "0c3d33213cf0",
+2026-12-03T13:43:07.7028996Z         "org.mobyproject.buildkit.worker.network": "host",
+2026-12-03T13:43:07.7029427Z         "org.mobyproject.buildkit.worker.oci.process-mode": "sandbox",
+2026-12-03T13:43:07.7030069Z         "org.mobyproject.buildkit.worker.selinux.enabled": "false",
+2026-12-03T13:43:07.7030530Z         "org.mobyproject.buildkit.worker.snapshotter": "overlayfs"
+2026-12-03T13:43:07.7030901Z       },
+2026-12-03T13:43:07.7031094Z       "gcPolicy": [
+2026-12-03T13:43:07.7031337Z         {
+2026-12-03T13:43:07.7031529Z           "all": false,
+2026-12-03T13:43:07.7031744Z           "filter": [
+2026-12-03T13:43:07.7032289Z             "type==source.local type==exec.cachemount type==source.git.checkout"
+2026-12-03T13:43:07.7032701Z           ],
+2026-12-03T13:43:07.7032914Z           "keepDuration": "48h0m0s",
+2026-12-03T13:43:07.7033182Z           "maxUsedSpace": "488.3MiB"
+2026-12-03T13:43:07.7033423Z         },
+2026-12-03T13:43:07.7033603Z         {
+2026-12-03T13:43:07.7033812Z           "all": false,
+2026-12-03T13:43:07.7034042Z           "keepDuration": "1440h0m0s",
+2026-12-03T13:43:07.7034341Z           "reservedSpace": "9.313GiB",
+2026-12-03T13:43:07.7034625Z           "maxUsedSpace": "93.13GiB",
+2026-12-03T13:43:07.7034889Z           "minFreeSpace": "27.01GiB"
+2026-12-03T13:43:07.7035129Z         },
+2026-12-03T13:43:07.7035306Z         {
+2026-12-03T13:43:07.7035490Z           "all": false,
+2026-12-03T13:43:07.7035722Z           "reservedSpace": "9.313GiB",
+2026-12-03T13:43:07.7036014Z           "maxUsedSpace": "93.13GiB",
+2026-12-03T13:43:07.7036296Z           "minFreeSpace": "27.01GiB"
+2026-12-03T13:43:07.7036558Z         },
+2026-12-03T13:43:07.7036740Z         {
+2026-12-03T13:43:07.7036946Z           "all": true,
+2026-12-03T13:43:07.7037195Z           "reservedSpace": "9.313GiB",
+2026-12-03T13:43:07.7037487Z           "maxUsedSpace": "93.13GiB",
+2026-12-03T13:43:07.7037782Z           "minFreeSpace": "27.01GiB"
+2026-12-03T13:43:07.7038056Z         }
+2026-12-03T13:43:07.7038265Z       ]
+2026-12-03T13:43:07.7038475Z     }
+2026-12-03T13:43:07.7038653Z   ],
+2026-12-03T13:43:07.7038918Z   "name": "builder-b1073353-852e-4837-9c1f-783cbb388a06",
+2026-12-03T13:43:07.7039273Z   "driver": "docker-container",
+2026-12-03T13:43:07.7039567Z   "lastActivity": "2026-12-03T13:43:04.000Z"
+2026-12-03T13:43:07.7039851Z }
+2026-12-03T13:43:07.7040398Z ##[endgroup]
+2026-12-03T13:43:07.7040781Z ##[group]BuildKit version
+2026-12-03T13:43:07.7041116Z builder-b1073353-852e-4837-9c1f-783cbb388a060: v0.35.1
+2026-12-03T13:43:07.7041575Z ##[endgroup]
+2026-12-03T13:43:07.7273297Z ##[group]Run docker/build-push-action@v6
+2026-12-03T13:43:07.7273652Z with:
+2026-12-03T13:43:07.7273856Z   context: sample-app
+2026-12-03T13:43:07.7274080Z   load: true
+2026-12-03T13:43:07.7274276Z   push: false
+2026-12-03T13:43:07.7274476Z   tags: sample-app:ci
+2026-12-03T13:43:07.7274696Z   cache-from: type=gha
+2026-12-03T13:43:07.7274929Z   cache-to: type=gha,mode=max
+2026-12-03T13:43:07.7275172Z   no-cache: false
+2026-12-03T13:43:07.7275383Z   pull: false
+2026-12-03T13:43:07.7277747Z   github-token: ***
+2026-12-03T13:43:07.7277976Z ##[endgroup]
+2026-12-03T13:43:07.9923919Z (node:2855) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-03T13:43:07.9925184Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-03T13:43:07.9953189Z ##[group]GitHub Actions runtime token ACs
+2026-12-03T13:43:07.9954095Z refs/pull/13/merge: read/write
+2026-12-03T13:43:07.9954543Z refs/heads/main: read
+2026-12-03T13:43:07.9963356Z ##[endgroup]
+2026-12-03T13:43:07.9968742Z ##[group]Docker info
+2026-12-03T13:43:08.0027398Z [command]/usr/bin/docker version
+2026-12-03T13:43:08.0266088Z Client: Docker Engine - Community
+2026-12-03T13:43:08.0268644Z  Version:           28.0.4
+2026-12-03T13:43:08.0269107Z  API version:       1.48
+2026-12-03T13:43:08.0269529Z  Go version:        go1.23.7
+2026-12-03T13:43:08.0269953Z  Git commit:        b8034c0
+2026-12-03T13:43:08.0270384Z  Built:             Tue Mar 25 15:07:16 2025
+2026-12-03T13:43:08.0270866Z  OS/Arch:           linux/amd64
+2026-12-03T13:43:08.0271303Z  Context:           default
+2026-12-03T13:43:08.0271563Z 
+2026-12-03T13:43:08.0271738Z Server: Docker Engine - Community
+2026-12-03T13:43:08.0272386Z  Engine:
+2026-12-03T13:43:08.0272729Z   Version:          28.0.4
+2026-12-03T13:43:08.0273370Z   API version:      1.48 (minimum version 1.24)
+2026-12-03T13:43:08.0274056Z   Go version:       go1.23.7
+2026-12-03T13:43:08.0274643Z   Git commit:       6430e49
+2026-12-03T13:43:08.0275189Z   Built:            Tue Mar 25 15:07:16 2025
+2026-12-03T13:43:08.0275777Z   OS/Arch:          linux/amd64
+2026-12-03T13:43:08.0276318Z   Experimental:     false
+2026-12-03T13:43:08.0276812Z  containerd:
+2026-12-03T13:43:08.0277249Z   Version:          v2.4.2
+2026-12-03T13:43:08.0277851Z   GitCommit:        b7a25261e029d68978bbf290df0a62fc819b3c51
+2026-12-03T13:43:08.0278516Z  runc:
+2026-12-03T13:43:08.0278949Z   Version:          1.5.3
+2026-12-03T13:43:08.0279473Z   GitCommit:        v1.5.3-0-g46365c62
+2026-12-03T13:43:08.0280030Z  docker-init:
+2026-12-03T13:43:08.0280475Z   Version:          0.19.0
+2026-12-03T13:43:08.0280977Z   GitCommit:        de40ad0
+2026-12-03T13:43:08.0325063Z [command]/usr/bin/docker info
+2026-12-03T13:43:08.0981851Z Client: Docker Engine - Community
+2026-12-03T13:43:08.0983008Z  Version:    28.0.4
+2026-12-03T13:43:08.0983362Z  Context:    default
+2026-12-03T13:43:08.0983748Z  Debug Mode: false
+2026-12-03T13:43:08.0984098Z  Plugins:
+2026-12-03T13:43:08.0984477Z   buildx: Docker Buildx (Docker Inc.)
+2026-12-03T13:43:08.0984949Z     Version:  v0.39.1
+2026-12-03T13:43:08.0985421Z     Path:     /usr/libexec/docker/cli-plugins/docker-buildx
+2026-12-03T13:43:08.0986028Z   compose: Docker Compose (Docker Inc.)
+2026-12-03T13:43:08.0986467Z     Version:  v2.38.2
+2026-12-03T13:43:08.0986910Z     Path:     /usr/libexec/docker/cli-plugins/docker-compose
+2026-12-03T13:43:08.0987303Z 
+2026-12-03T13:43:08.0987433Z Server:
+2026-12-03T13:43:08.0987727Z  Containers: 1
+2026-12-03T13:43:08.0988043Z   Running: 1
+2026-12-03T13:43:08.0988349Z   Paused: 0
+2026-12-03T13:43:08.0988696Z   Stopped: 0
+2026-12-03T13:43:08.0989029Z  Images: 7
+2026-12-03T13:43:08.0989361Z  Server Version: 28.0.4
+2026-12-03T13:43:08.0989765Z  Storage Driver: overlay2
+2026-12-03T13:43:08.0990369Z   Backing Filesystem: extfs
+2026-12-03T13:43:08.0990850Z   Supports d_type: true
+2026-12-03T13:43:08.0991320Z   Using metacopy: false
+2026-12-03T13:43:08.0991765Z   Native Overlay Diff: false
+2026-12-03T13:43:08.0993252Z   userxattr: false
+2026-12-03T13:43:08.0993844Z  Logging Driver: json-file
+2026-12-03T13:43:08.0994341Z  Cgroup Driver: systemd
+2026-12-03T13:43:08.0994768Z  Cgroup Version: 2
+2026-12-03T13:43:08.0995158Z  Plugins:
+2026-12-03T13:43:08.0995521Z   Volume: local
+2026-12-03T13:43:08.0995932Z   Network: bridge host ipvlan macvlan null overlay
+2026-12-03T13:43:08.0996615Z   Log: awslogs fluentd gcplogs gelf journald json-file local splunk syslog
+2026-12-03T13:43:08.0997295Z  Swarm: inactive
+2026-12-03T13:43:08.0997688Z  Runtimes: io.containerd.runc.v2 runc
+2026-12-03T13:43:08.0998153Z  Default Runtime: runc
+2026-12-03T13:43:08.0998521Z  Init Binary: docker-init
+2026-12-03T13:43:08.0999011Z  containerd version: b7a25261e029d68978bbf290df0a62fc819b3c51
+2026-12-03T13:43:08.0999576Z  runc version: v1.5.3-0-g46365c62
+2026-12-03T13:43:08.0999985Z  init version: de40ad0
+2026-12-03T13:43:08.1000343Z  Security Options:
+2026-12-03T13:43:08.1001759Z   apparmor
+2026-12-03T13:43:08.1002280Z   seccomp
+2026-12-03T13:43:08.1002612Z    Profile: builtin
+2026-12-03T13:43:08.1002948Z   cgroupns
+2026-12-03T13:43:08.1003269Z  Kernel Version: 7.0.0-1020-azure
+2026-12-03T13:43:08.1003697Z  Operating System: Ubuntu 24.04.5 LTS
+2026-12-03T13:43:08.1004121Z  OSType: linux
+2026-12-03T13:43:08.1004451Z  Architecture: x86_64
+2026-12-03T13:43:08.1004793Z  CPUs: 4
+2026-12-03T13:43:08.1005129Z  Total Memory: 15.61GiB
+2026-12-03T13:43:08.1005541Z  Name: runnervmdxvd2
+2026-12-03T13:43:08.1005959Z  ID: f5c8a4f0-e844-4a68-8e0e-aef6d6f4d520
+2026-12-03T13:43:08.1006484Z  Docker Root Dir: /var/lib/docker
+2026-12-03T13:43:08.1006896Z  Debug Mode: false
+2026-12-03T13:43:08.1007238Z  Username: githubactions
+2026-12-03T13:43:08.1007609Z  Experimental: false
+2026-12-03T13:43:08.1007958Z  Insecure Registries:
+2026-12-03T13:43:08.1008347Z   ::1/128
+2026-12-03T13:43:08.1008632Z   127.0.0.0/8
+2026-12-03T13:43:08.1008952Z  Live Restore Enabled: false
+2026-12-03T13:43:08.1009244Z 
+2026-12-03T13:43:08.1010251Z ##[endgroup]
+2026-12-03T13:43:08.1011177Z ##[group]Proxy configuration
+2026-12-03T13:43:08.1011812Z No proxy configuration found
+2026-12-03T13:43:08.1013151Z ##[endgroup]
+2026-12-03T13:43:08.1719638Z ##[group]Buildx version
+2026-12-03T13:43:08.1745873Z [command]/usr/bin/docker buildx version
+2026-12-03T13:43:08.2514933Z github.com/docker/buildx v0.39.1 334b63fe2bb0f0e89a8fd067704a0d113f57ec25
+2026-12-03T13:43:08.2563643Z ##[endgroup]
+2026-12-03T13:43:08.2564505Z ##[group]Builder info
+2026-12-03T13:43:08.3755553Z {
+2026-12-03T13:43:08.3756366Z   "nodes": [
+2026-12-03T13:43:08.3756939Z     {
+2026-12-03T13:43:08.3757674Z       "name": "builder-b1073353-852e-4837-9c1f-783cbb388a060",
+2026-12-03T13:43:08.3758569Z       "endpoint": "unix:///var/run/docker.sock",
+2026-12-03T13:43:08.3759540Z       "status": "running",
+2026-12-03T13:43:08.3760681Z       "buildkitd-flags": "--allow-insecure-entitlement security.insecure --allow-insecure-entitlement network.host",
+2026-12-03T13:43:08.3763337Z       "buildkit": "v0.35.1",
+2026-12-03T13:43:08.3766444Z       "platforms": "linux/amd64,linux/amd64/v2,linux/amd64/v3,linux/386",
+2026-12-03T13:43:08.3767430Z       "features": {
+2026-12-03T13:43:08.3767974Z         "Automatically load images to the Docker Engine image store": true,
+2026-12-03T13:43:08.3768747Z         "Cache export": true,
+2026-12-03T13:43:08.3769193Z         "Direct push": true,
+2026-12-03T13:43:08.3769635Z         "Docker exporter": true,
+2026-12-03T13:43:08.3770091Z         "Multi-platform build": true,
+2026-12-03T13:43:08.3770541Z         "OCI exporter": true
+2026-12-03T13:43:08.3770862Z       },
+2026-12-03T13:43:08.3771056Z       "labels": {
+2026-12-03T13:43:08.3771346Z         "org.mobyproject.buildkit.worker.executor": "oci",
+2026-12-03T13:43:08.3771761Z         "org.mobyproject.buildkit.worker.hostname": "0c3d33213cf0",
+2026-12-03T13:43:08.3773074Z         "org.mobyproject.buildkit.worker.network": "host",
+2026-12-03T13:43:08.3773517Z         "org.mobyproject.buildkit.worker.oci.process-mode": "sandbox",
+2026-12-03T13:43:08.3774280Z         "org.mobyproject.buildkit.worker.selinux.enabled": "false",
+2026-12-03T13:43:08.3774746Z         "org.mobyproject.buildkit.worker.snapshotter": "overlayfs"
+2026-12-03T13:43:08.3775092Z       },
+2026-12-03T13:43:08.3775277Z       "gcPolicy": [
+2026-12-03T13:43:08.3775508Z         {
+2026-12-03T13:43:08.3775696Z           "all": false,
+2026-12-03T13:43:08.3775909Z           "filter": [
+2026-12-03T13:43:08.3776250Z             "type==source.local type==exec.cachemount type==source.git.checkout"
+2026-12-03T13:43:08.3776619Z           ],
+2026-12-03T13:43:08.3776824Z           "keepDuration": "48h0m0s",
+2026-12-03T13:43:08.3777085Z           "maxUsedSpace": "488.3MiB"
+2026-12-03T13:43:08.3777327Z         },
+2026-12-03T13:43:08.3777508Z         {
+2026-12-03T13:43:08.3777687Z           "all": false,
+2026-12-03T13:43:08.3777912Z           "keepDuration": "1440h0m0s",
+2026-12-03T13:43:08.3778180Z           "reservedSpace": "9.313GiB",
+2026-12-03T13:43:08.3778626Z           "maxUsedSpace": "93.13GiB",
+2026-12-03T13:43:08.3778907Z           "minFreeSpace": "27.01GiB"
+2026-12-03T13:43:08.3779145Z         },
+2026-12-03T13:43:08.3779326Z         {
+2026-12-03T13:43:08.3779508Z           "all": false,
+2026-12-03T13:43:08.3779789Z           "reservedSpace": "9.313GiB",
+2026-12-03T13:43:08.3780063Z           "maxUsedSpace": "93.13GiB",
+2026-12-03T13:43:08.3780320Z           "minFreeSpace": "27.01GiB"
+2026-12-03T13:43:08.3780561Z         },
+2026-12-03T13:43:08.3780742Z         {
+2026-12-03T13:43:08.3780922Z           "all": true,
+2026-12-03T13:43:08.3781145Z           "reservedSpace": "9.313GiB",
+2026-12-03T13:43:08.3781426Z           "maxUsedSpace": "93.13GiB",
+2026-12-03T13:43:08.3781699Z           "minFreeSpace": "27.01GiB"
+2026-12-03T13:43:08.3781934Z         }
+2026-12-03T13:43:08.3782447Z       ]
+2026-12-03T13:43:08.3782636Z     }
+2026-12-03T13:43:08.3782818Z   ],
+2026-12-03T13:43:08.3783063Z   "name": "builder-b1073353-852e-4837-9c1f-783cbb388a06",
+2026-12-03T13:43:08.3783425Z   "driver": "docker-container",
+2026-12-03T13:43:08.3783716Z   "lastActivity": "2026-12-03T13:43:04.000Z"
+2026-12-03T13:43:08.3783984Z }
+2026-12-03T13:43:08.3784570Z ##[endgroup]
+2026-12-03T13:43:08.5649063Z [command]/usr/bin/docker buildx build --cache-from type=gha --cache-to type=gha,mode=max --iidfile /home/runner/work/_temp/docker-actions-toolkit-zE383p/build-iidfile-8c1bce1135.txt --tag sample-app:ci --load --metadata-file /home/runner/work/_temp/docker-actions-toolkit-zE383p/build-metadata-2099f53f9b.json sample-app
+2026-12-03T13:43:08.9355691Z #0 building with "builder-b1073353-852e-4837-9c1f-783cbb388a06" instance using docker-container driver
+2026-12-03T13:43:08.9356353Z 
+2026-12-03T13:43:08.9356542Z #1 [internal] load build definition from Dockerfile
+2026-12-03T13:43:08.9377804Z #1 transferring dockerfile: 1.06kB done
+2026-12-03T13:43:08.9378161Z #1 DONE 0.0s
+2026-12-03T13:43:08.9378295Z 
+2026-12-03T13:43:08.9378483Z #2 [auth] docker/dockerfile:pull token for registry-1.docker.io
+2026-12-03T13:43:08.9378867Z #2 DONE 0.0s
+2026-12-03T13:43:08.9378993Z 
+2026-12-03T13:43:08.9379244Z #3 resolve image config for docker-image://docker.io/docker/dockerfile:1
+2026-12-03T13:43:09.0965582Z #3 DONE 0.4s
+2026-12-03T13:43:09.2016195Z 
+2026-12-03T13:43:09.2019168Z #4 docker-image://docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
+2026-12-03T13:43:09.2020916Z #4 resolve docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183 done
+2026-12-03T13:43:09.2022767Z #4 sha256:03f648a05b5780c2a0e4b43c93eb1838c6b9b32131b25f4199f42a788d106315 15.19MB / 15.19MB 0.1s done
+2026-12-03T13:43:09.3291566Z #4 extracting sha256:03f648a05b5780c2a0e4b43c93eb1838c6b9b32131b25f4199f42a788d106315 0.1s done
+2026-12-03T13:43:09.3292917Z #4 DONE 0.2s
+2026-12-03T13:43:09.5639833Z 
+2026-12-03T13:43:09.5640543Z #5 [auth] library/python:pull token for registry-1.docker.io
+2026-12-03T13:43:09.5641208Z #5 DONE 0.0s
+2026-12-03T13:43:09.5641453Z 
+2026-12-03T13:43:09.5642416Z #6 [internal] load metadata for docker.io/library/python:3.12-slim
+2026-12-03T13:43:09.6752188Z #6 DONE 0.3s
+2026-12-03T13:43:09.8411519Z 
+2026-12-03T13:43:09.8412574Z #7 [internal] load .dockerignore
+2026-12-03T13:43:09.8413287Z #7 transferring context: 157B done
+2026-12-03T13:43:09.8413750Z #7 DONE 0.0s
+2026-12-03T13:43:09.8413969Z 
+2026-12-03T13:43:09.8414129Z #8 [internal] load build context
+2026-12-03T13:43:09.8414571Z #8 DONE 0.0s
+2026-12-03T13:43:09.8414789Z 
+2026-12-03T13:43:09.8415419Z #9 [builder 1/5] FROM docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+2026-12-03T13:43:09.8416841Z #9 resolve docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016 done
+2026-12-03T13:43:09.8417723Z #9 DONE 0.0s
+2026-12-03T13:43:09.8417944Z 
+2026-12-03T13:43:09.8418221Z #10 importing cache manifest from gha:14432825791354110885
+2026-12-03T13:43:09.8418761Z #10 DONE 0.1s
+2026-12-03T13:43:09.9423042Z 
+2026-12-03T13:43:09.9423722Z #8 [internal] load build context
+2026-12-03T13:43:09.9424339Z #8 transferring context: 389B done
+2026-12-03T13:43:09.9424795Z #8 DONE 0.0s
+2026-12-03T13:43:09.9424992Z 
+2026-12-03T13:43:09.9425103Z #11 [builder 2/5] WORKDIR /build
+2026-12-03T13:43:09.9425362Z #11 CACHED
+2026-12-03T13:43:09.9425476Z 
+2026-12-03T13:43:09.9425770Z #12 [runtime 2/5] RUN groupadd --system app && useradd --system --gid app --no-create-home app
+2026-12-03T13:43:09.9426441Z #12 CACHED
+2026-12-03T13:43:09.9426597Z 
+2026-12-03T13:43:09.9426723Z #13 [builder 3/5] RUN python -m venv /opt/venv
+2026-12-03T13:43:09.9427018Z #13 CACHED
+2026-12-03T13:43:09.9427131Z 
+2026-12-03T13:43:09.9427294Z #14 [runtime 4/5] COPY --from=builder /opt/venv /opt/venv
+2026-12-03T13:43:09.9427605Z #14 CACHED
+2026-12-03T13:43:09.9427715Z 
+2026-12-03T13:43:09.9427817Z #15 [runtime 3/5] WORKDIR /app
+2026-12-03T13:43:09.9428049Z #15 CACHED
+2026-12-03T13:43:09.9428154Z 
+2026-12-03T13:43:09.9428266Z #16 [builder 4/5] COPY requirements.txt .
+2026-12-03T13:43:09.9428635Z #16 CACHED
+2026-12-03T13:43:09.9428815Z 
+2026-12-03T13:43:09.9429049Z #17 [builder 5/5] RUN pip install -r requirements.txt
+2026-12-03T13:43:09.9429466Z #17 CACHED
+2026-12-03T13:43:09.9429581Z 
+2026-12-03T13:43:09.9429681Z #18 [runtime 5/5] COPY app ./app
+2026-12-03T13:43:09.9429927Z #18 CACHED
+2026-12-03T13:43:09.9430035Z 
+2026-12-03T13:43:09.9430221Z #19 exporting to docker image format
+2026-12-03T13:43:09.9430558Z #19 exporting layers done
+2026-12-03T13:43:09.9431001Z #19 exporting manifest sha256:ed5c04281c91a79e34619bff6e10da4d5a1d209740b128660aa16cbed2a7b646 done
+2026-12-03T13:43:09.9431656Z #19 exporting config sha256:f382ff1759da329fe2ee76920923e3ac21ee56757db5a6c977d9f5c04f0d126e
+2026-12-03T13:43:10.0743324Z #19 exporting config sha256:f382ff1759da329fe2ee76920923e3ac21ee56757db5a6c977d9f5c04f0d126e done
+2026-12-03T13:43:10.2822681Z #19 ...
+2026-12-03T13:43:10.2823533Z 
+2026-12-03T13:43:10.2824047Z #18 [runtime 5/5] COPY app ./app
+2026-12-03T13:43:10.2850998Z #18 sha256:26cc3402a57593bf78f3ca476fcb2d50da0bd73baca003c720f25bc360ec1e85 310B / 310B 0.0s done
+2026-12-03T13:43:10.2859158Z #18 sha256:286d8c291daa64125703b22c3d009462bcae0b630eaa16ad5b934502c4917233 248B / 248B 0.0s done
+2026-12-03T13:43:10.2860256Z #18 sha256:2a915e9c3c892809c525e247ce6ab563c2fdc2f00927fba39bfb4d675babb36c 93B / 93B 0.1s done
+2026-12-03T13:43:10.2861304Z #18 sha256:83664d71201479a417b39ab95c6bb6ae0ab3bc56249519f96a5f9b509237048f 1.10kB / 1.10kB 0.0s done
+2026-12-03T13:43:10.2862571Z #18 sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861 29.84MB / 29.84MB 0.3s done
+2026-12-03T13:43:10.2863738Z #18 sha256:426a6322205b6a585c4c169069efc4087e7911d9e5fa111b3f4520bbda4c87f9 9.17MB / 9.17MB 0.1s done
+2026-12-03T13:43:10.2864903Z #18 sha256:30cf67d7101c07c55eef20970bc403fbde5f8600c2c4c38b4881a2da4fffb0b6 1.29MB / 1.29MB 0.2s done
+2026-12-03T13:43:10.2866074Z #18 sha256:e3e428093f5e80791498526d73a46eabf0e69575dc10897cf47aa99120e41712 12.12MB / 12.12MB 0.2s done
+2026-12-03T13:43:10.2866911Z #18 DONE 0.4s
+2026-12-03T13:43:10.2867119Z 
+2026-12-03T13:43:10.2867512Z #19 exporting to docker image format
+2026-12-03T13:43:10.2867811Z #19 sending tarball
+2026-12-03T13:43:13.0382350Z #19 sending tarball 2.7s done
+2026-12-03T13:43:13.0383218Z #19 DONE 3.0s
+2026-12-03T13:43:13.0383640Z 
+2026-12-03T13:43:13.0383910Z #20 importing to docker
+2026-12-03T13:43:13.0384528Z #20 loading layer 54ae9782e24f 29.84MB / 29.84MB 2.3s done
+2026-12-03T13:43:13.0385301Z #20 loading layer dc8af65e94dc 1.29MB / 1.29MB 1.4s done
+2026-12-03T13:43:13.0386036Z #20 loading layer e1beed03d15a 12.12MB / 12.12MB 1.2s done
+2026-12-03T13:43:13.0386493Z #20 loading layer 7283aa262939 248B / 248B 0.6s done
+2026-12-03T13:43:13.0386923Z #20 loading layer 3152de8a0580 1.10kB / 1.10kB 0.6s done
+2026-12-03T13:43:13.0387347Z #20 loading layer 505c21b27c9d 93B / 93B 0.6s done
+2026-12-03T13:43:13.0387781Z #20 loading layer be3f6da1e31e 9.17MB / 9.17MB 0.6s done
+2026-12-03T13:43:13.0388207Z #20 loading layer 2a528e7899cd 310B / 310B 0.0s done
+2026-12-03T13:43:13.0389613Z #20 DONE 2.3s
+2026-12-03T13:43:13.0389776Z 
+2026-12-03T13:43:13.0389987Z #21 exporting to GitHub Actions Cache
+2026-12-03T13:43:13.0390464Z #21 preparing build cache for export 0.1s done
+2026-12-03T13:43:13.0390906Z #21 sending cache export
+2026-12-03T13:43:13.9036533Z #21 sending cache export 0.9s done
+2026-12-03T13:43:13.9039721Z #21 DONE 1.0s
+2026-12-03T13:43:13.9270725Z 
+2026-12-03T13:43:13.9271082Z #22 resolving provenance for metadata file
+2026-12-03T13:43:13.9271427Z #22 DONE 0.0s
+2026-12-03T13:43:13.9383245Z ##[group]ImageID
+2026-12-03T13:43:13.9383963Z sha256:f382ff1759da329fe2ee76920923e3ac21ee56757db5a6c977d9f5c04f0d126e
+2026-12-03T13:43:13.9385236Z ##[endgroup]
+2026-12-03T13:43:13.9385972Z ##[group]Digest
+2026-12-03T13:43:13.9386645Z sha256:ed5c04281c91a79e34619bff6e10da4d5a1d209740b128660aa16cbed2a7b646
+2026-12-03T13:43:13.9387885Z ##[endgroup]
+2026-12-03T13:43:13.9388807Z ##[group]Metadata
+2026-12-03T13:43:13.9389365Z {
+2026-12-03T13:43:13.9389967Z   "buildx.build.provenance": {
+2026-12-03T13:43:13.9390545Z     "builder": {
+2026-12-03T13:43:13.9391102Z       "id": ""
+2026-12-03T13:43:13.9391567Z     },
+2026-12-03T13:43:13.9392358Z     "buildType": "https://mobyproject.org/buildkit@v1",
+2026-12-03T13:43:13.9393003Z     "materials": [
+2026-12-03T13:43:13.9393408Z       {
+2026-12-03T13:43:13.9394008Z         "uri": "pkg:docker/docker/dockerfile@1",
+2026-12-03T13:43:13.9394559Z         "digest": {
+2026-12-03T13:43:13.9395306Z           "sha256": "572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183"
+2026-12-03T13:43:13.9396118Z         }
+2026-12-03T13:43:13.9396455Z       },
+2026-12-03T13:43:13.9396790Z       {
+2026-12-03T13:43:13.9397268Z         "uri": "pkg:docker/python@3.12-slim?platform=linux%2Famd64",
+2026-12-03T13:43:13.9397889Z         "digest": {
+2026-12-03T13:43:13.9398575Z           "sha256": "5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016"
+2026-12-03T13:43:13.9399306Z         }
+2026-12-03T13:43:13.9399625Z       }
+2026-12-03T13:43:13.9399948Z     ],
+2026-12-03T13:43:13.9400269Z     "invocation": {
+2026-12-03T13:43:13.9400695Z       "configSource": {
+2026-12-03T13:43:13.9401077Z         "entryPoint": "Dockerfile"
+2026-12-03T13:43:13.9401522Z       },
+2026-12-03T13:43:13.9401871Z       "parameters": {
+2026-12-03T13:43:13.9402479Z         "frontend": "gateway.v0",
+2026-12-03T13:43:13.9402875Z         "args": {
+2026-12-03T13:43:13.9403227Z           "cmdline": "docker/dockerfile:1",
+2026-12-03T13:43:13.9403710Z           "source": "docker/dockerfile:1"
+2026-12-03T13:43:13.9404202Z         },
+2026-12-03T13:43:13.9404523Z         "locals": [
+2026-12-03T13:43:13.9404867Z           {
+2026-12-03T13:43:13.9405218Z             "name": "context"
+2026-12-03T13:43:13.9405635Z           },
+2026-12-03T13:43:13.9405964Z           {
+2026-12-03T13:43:13.9406319Z             "name": "dockerfile"
+2026-12-03T13:43:13.9406752Z           }
+2026-12-03T13:43:13.9407120Z         ],
+2026-12-03T13:43:13.9407457Z         "root": {
+2026-12-03T13:43:13.9407829Z           "configSource": {
+2026-12-03T13:43:13.9408534Z             "path": "Dockerfile"
+2026-12-03T13:43:13.9408925Z           },
+2026-12-03T13:43:13.9409223Z           "request": {
+2026-12-03T13:43:13.9409541Z             "args": {
+2026-12-03T13:43:13.9409924Z               "vcs:localdir:context": "sample-app",
+2026-12-03T13:43:13.9410430Z               "vcs:localdir:dockerfile": "sample-app",
+2026-12-03T13:43:13.9411000Z               "vcs:revision": "98b39a83de5c7d62d5900d6963caeb809c242e15",
+2026-12-03T13:43:13.9411735Z               "vcs:source": "https://github.com/Eshan-07/pipelinepilot"
+2026-12-03T13:43:13.9412956Z             }
+2026-12-03T13:43:13.9413282Z           }
+2026-12-03T13:43:13.9413610Z         },
+2026-12-03T13:43:13.9413930Z         "compatibilityVersion": 30
+2026-12-03T13:43:13.9414313Z       },
+2026-12-03T13:43:13.9414594Z       "environment": {
+2026-12-03T13:43:13.9414948Z         "github_actor": "Eshan-07",
+2026-12-03T13:43:13.9415414Z         "github_actor_id": "145851434",
+2026-12-03T13:43:13.9416201Z         "github_event_name": "pull_request",
+2026-12-03T13:43:13.9416704Z         "github_event_payload": {
+2026-12-03T13:43:13.9417091Z           "action": "opened",
+2026-12-03T13:43:13.9417455Z           "number": 13,
+2026-12-03T13:43:13.9417801Z           "pull_request": {
+2026-12-03T13:43:13.9418151Z             "_links": {
+2026-12-03T13:43:13.9418522Z               "comments": {
+2026-12-03T13:43:13.9419177Z                 "href": "https://api.github.com/repos/Eshan-07/pipelinepilot/issues/13/comments"
+2026-12-03T13:43:13.9419966Z               },
+2026-12-03T13:43:13.9420306Z               "commits": {
+2026-12-03T13:43:13.9420982Z                 "href": "https://api.github.com/repos/Eshan-07/pipelinepilot/pulls/13/commits"
+2026-12-03T13:43:13.9421695Z               },
+2026-12-03T13:43:13.9422261Z               "html": {
+2026-12-03T13:43:13.9422803Z                 "href": "https://github.com/Eshan-07/pipelinepilot/pull/13"
+2026-12-03T13:43:13.9423395Z               },
+2026-12-03T13:43:13.9423747Z               "issue": {
+2026-12-03T13:43:13.9424324Z                 "href": "https://api.github.com/repos/Eshan-07/pipelinepilot/issues/13"
+2026-12-03T13:43:13.9424973Z               },
+2026-12-03T13:43:13.9425364Z               "review_comment": {
+2026-12-03T13:43:13.9426080Z                 "href": "https://api.github.com/repos/Eshan-07/pipelinepilot/pulls/comments{/number}"
+2026-12-03T13:43:13.9426820Z               },
+2026-12-03T13:43:13.9427187Z               "review_comments": {
+2026-12-03T13:43:13.9427809Z                 "href": "https://api.github.com/repos/Eshan-07/pipelinepilot/pulls/13/comments"
+2026-12-03T13:43:13.9428449Z               },
+2026-12-03T13:43:13.9428749Z               "self": {
+2026-12-03T13:43:13.9429262Z                 "href": "https://api.github.com/repos/Eshan-07/pipelinepilot/pulls/13"
+2026-12-03T13:43:13.9429850Z               },
+2026-12-03T13:43:13.9430159Z               "statuses": {
+2026-12-03T13:43:13.9431019Z                 "href": "https://api.github.com/repos/Eshan-07/pipelinepilot/statuses/ab059b2e97b83292069ce3747494b44adebd6d59"
+2026-12-03T13:43:13.9431908Z               }
+2026-12-03T13:43:13.9432402Z             },
+2026-12-03T13:43:13.9432732Z             "active_lock_reason": null,
+2026-12-03T13:43:13.9433173Z             "additions": 1,
+2026-12-03T13:43:13.9433728Z             "assignee": null,
+2026-12-03T13:43:13.9434113Z             "assignees": [],
+2026-12-03T13:43:13.9434504Z             "author_association": "OWNER",
+2026-12-03T13:43:13.9434937Z             "auto_merge": null,
+2026-12-03T13:43:13.9435319Z             "base": {
+2026-12-03T13:43:13.9435677Z               "label": "Eshan-07:main",
+2026-12-03T13:43:13.9436094Z               "ref": "main",
+2026-12-03T13:43:13.9436544Z               "repo": {
+2026-12-03T13:43:13.9437002Z                 "allow_auto_merge": false,
+2026-12-03T13:43:13.9437566Z                 "allow_forking": true,
+2026-12-03T13:43:13.9438112Z                 "allow_merge_commit": true,
+2026-12-03T13:43:13.9438639Z                 "allow_rebase_merge": true,
+2026-12-03T13:43:13.9439554Z                 "allow_squash_merge": true,
+2026-12-03T13:43:13.9440102Z                 "allow_update_branch": false,
+2026-12-03T13:43:13.9440979Z                 "archive_url": "https://api.github.com/repos/Eshan-07/pipelinepilot/{archive_format}{/ref}",
+2026-12-03T13:43:13.9441822Z                 "archived": false,
+2026-12-03T13:43:13.9442782Z                 "assignees_url": "https://api.github.com/repos/Eshan-07/pipelinepilot/assignees{/user}",
+2026-12-03T13:43:13.9443857Z                 "blobs_url": "https://api.github.com/repos/Eshan-07/pipelinepilot/git/blobs{/sha}",
+2026-12-03T13:43:13.9444918Z                 "branches_url": "https://api.github.com/repos/Eshan-07/pipelinepilot/branches{/branch}",
+2026-12-03T13:43:13.9445949Z                 "clone_url": "https://github.com/Eshan-07/pipelinepilot.git",
+2026-12-03T13:43:13.9447087Z                 "collaborators_url": "https://api.github.com/repos/Eshan-07/pipelinepilot/collaborators{/collaborator}",
+2026-12-03T13:43:13.9448589Z                 "comments_url": "https://api.github.com/repos/Eshan-07/pipelinepilot/comments{/number}",
+2026-12-03T13:43:13.9449646Z                 "commits_url": "https://api.github.com/repos/Eshan-07/pipelinepilot/commits{/sha}",
+2026-12-03T13:43:13.9450761Z                 "compare_url": "https://api.github.com/repos/Eshan-07/pipelinepilot/compare/{base}...{head}",
+2026-12-03T13:43:13.9451883Z                 "contents_url": "https://api.github.com/repos/Eshan-07/pipelinepilot/contents/{+path}",
+2026-12-03T13:43:13.9453226Z                 "contributors_url": "https://api.github.com/repos/Eshan-07/pipelinepilot/contributors",
+2026-12-03T13:43:13.9454061Z                 "created_at": "2026-12-02T16:55:29Z",
+2026-12-03T13:43:13.9454574Z                 "default_branch": "main",
+2026-12-03T13:43:13.9455074Z                 "delete_branch_on_merge": false,
+2026-12-03T13:43:13.9456000Z                 "deployments_url": "https://api.github.com/repos/Eshan-07/pipelinepilot/deployments",
+2026-12-03T13:43:13.9456847Z                 "description": null,
+2026-12-03T13:43:13.9457312Z                 "disabled": false,
+2026-12-03T13:43:13.9458144Z                 "downloads_url": "https://api.github.com/repos/Eshan-07/pipelinepilot/downloads",
+2026-12-03T13:43:13.9459129Z                 "events_url": "https://api.github.com/repos/Eshan-07/pipelinepilot/events",
+2026-12-03T13:43:13.9459849Z                 "fork": false,
+2026-12-03T13:43:13.9460264Z                 "forks": 0,
+2026-12-03T13:43:13.9460679Z                 "forks_count": 0,
+2026-12-03T13:43:13.9461320Z                 "forks_url": "https://api.github.com/repos/Eshan-07/pipelinepilot/forks",
+2026-12-03T13:43:13.9462214Z                 "full_name": "Eshan-07/pipelinepilot",
+2026-12-03T13:43:13.9463086Z                 "git_commits_url": "https://api.github.com/repos/Eshan-07/pipelinepilot/git/commits{/sha}",
+2026-12-03T13:43:13.9464195Z                 "git_refs_url": "https://api.github.com/repos/Eshan-07/pipelinepilot/git/refs{/sha}",
+2026-12-03T13:43:13.9465286Z                 "git_tags_url": "https://api.github.com/repos/Eshan-07/pipelinepilot/git/tags{/sha}",
+2026-12-03T13:43:13.9466200Z                 "git_url": "git://github.com/Eshan-07/pipelinepilot.git",
+2026-12-03T13:43:13.9466820Z                 "has_discussions": false,
+2026-12-03T13:43:13.9467340Z                 "has_downloads": false,
+2026-12-03T13:43:13.9467802Z                 "has_issues": true,
+2026-12-03T13:43:13.9468250Z                 "has_pages": false,
+2026-12-03T13:43:13.9468688Z                 "has_projects": true,
+2026-12-03T13:43:13.9469176Z                 "has_pull_requests": true,
+2026-12-03T13:43:13.9469653Z                 "has_wiki": true,
+2026-12-03T13:43:13.9470087Z                 "homepage": null,
+2026-12-03T13:43:13.9470729Z                 "hooks_url": "https://api.github.com/repos/Eshan-07/pipelinepilot/hooks",
+2026-12-03T13:43:13.9471566Z                 "html_url": "https://github.com/Eshan-07/pipelinepilot",
+2026-12-03T13:43:13.9472439Z                 "id": 1481030982,
+2026-12-03T13:43:13.9473083Z                 "is_template": false,
+2026-12-03T13:43:13.9474004Z                 "issue_comment_url": "https://api.github.com/repos/Eshan-07/pipelinepilot/issues/comments{/number}",
+2026-12-03T13:43:13.9475258Z                 "issue_events_url": "https://api.github.com/repos/Eshan-07/pipelinepilot/issues/events{/number}",
+2026-12-03T13:43:13.9476427Z                 "issues_url": "https://api.github.com/repos/Eshan-07/pipelinepilot/issues{/number}",
+2026-12-03T13:43:13.9477457Z                 "keys_url": "https://api.github.com/repos/Eshan-07/pipelinepilot/keys{/key_id}",
+2026-12-03T13:43:13.9478454Z                 "labels_url": "https://api.github.com/repos/Eshan-07/pipelinepilot/labels{/name}",
+2026-12-03T13:43:13.9479232Z                 "language": "Dockerfile",
+2026-12-03T13:43:13.9479996Z                 "languages_url": "https://api.github.com/repos/Eshan-07/pipelinepilot/languages",
+2026-12-03T13:43:13.9481082Z                 "license": null,
+2026-12-03T13:43:13.9481619Z                 "merge_commit_message": "PR_TITLE",
+2026-12-03T13:43:13.9482352Z                 "merge_commit_title": "MERGE_MESSAGE",
+2026-12-03T13:43:13.9483055Z                 "merges_url": "https://api.github.com/repos/Eshan-07/pipelinepilot/merges",
+2026-12-03T13:43:13.9484071Z                 "milestones_url": "https://api.github.com/repos/Eshan-07/pipelinepilot/milestones{/number}",
+2026-12-03T13:43:13.9484876Z                 "mirror_url": null,
+2026-12-03T13:43:13.9485312Z                 "name": "pipelinepilot",
+2026-12-03T13:43:13.9485917Z                 "node_id": "R_kgDOWEa9Rg",
+2026-12-03T13:43:13.9486881Z                 "notifications_url": "https://api.github.com/repos/Eshan-07/pipelinepilot/notifications{?since,all,participating}",
+2026-12-03T13:43:13.9487857Z                 "open_issues": 13,
+2026-12-03T13:43:13.9488340Z                 "open_issues_count": 13,
+2026-12-03T13:43:13.9488806Z                 "owner": {
+2026-12-03T13:43:13.9489471Z                   "avatar_url": "https://avatars.githubusercontent.com/u/145851434?v=4",
+2026-12-03T13:43:13.9490416Z                   "events_url": "https://api.github.com/users/Eshan-07/events{/privacy}",
+2026-12-03T13:43:13.9491140Z                   "followers_url": "https://api.github.com/users/Eshan-07/followers",
+2026-12-03T13:43:13.9491663Z                   "following_url": "https://api.github.com/users/Eshan-07/following{/other_user}",
+2026-12-03T13:43:13.9492479Z                   "gists_url": "https://api.github.com/users/Eshan-07/gists{/gist_id}",
+2026-12-03T13:43:13.9492860Z                   "gravatar_id": "",
+2026-12-03T13:43:13.9493166Z                   "html_url": "https://github.com/Eshan-07",
+2026-12-03T13:43:13.9493474Z                   "id": 145851434,
+2026-12-03T13:43:13.9493727Z                   "login": "Eshan-07",
+2026-12-03T13:43:13.9493997Z                   "node_id": "U_kgDOCLGEKg",
+2026-12-03T13:43:13.9494371Z                   "organizations_url": "https://api.github.com/users/Eshan-07/orgs",
+2026-12-03T13:43:13.9494900Z                   "received_events_url": "https://api.github.com/users/Eshan-07/received_events",
+2026-12-03T13:43:13.9495399Z                   "repos_url": "https://api.github.com/users/Eshan-07/repos",
+2026-12-03T13:43:13.9495751Z                   "site_admin": false,
+2026-12-03T13:43:13.9496158Z                   "starred_url": "https://api.github.com/users/Eshan-07/starred{/owner}{/repo}",
+2026-12-03T13:43:13.9496709Z                   "subscriptions_url": "https://api.github.com/users/Eshan-07/subscriptions",
+2026-12-03T13:43:13.9497123Z                   "type": "User",
+2026-12-03T13:43:13.9497417Z                   "url": "https://api.github.com/users/Eshan-07",
+2026-12-03T13:43:13.9497748Z                   "user_view_type": "public"
+2026-12-03T13:43:13.9498012Z                 },
+2026-12-03T13:43:13.9498226Z                 "private": false,
+2026-12-03T13:43:13.9498509Z                 "pull_request_creation_policy": "all",
+2026-12-03T13:43:13.9499142Z                 "pulls_url": "https://api.github.com/repos/Eshan-07/pipelinepilot/pulls{/number}",
+2026-12-03T13:43:13.9499595Z                 "pushed_at": "2026-12-03T13:39:11Z",
+2026-12-03T13:43:13.9500033Z                 "releases_url": "https://api.github.com/repos/Eshan-07/pipelinepilot/releases{/id}",
+2026-12-03T13:43:13.9500463Z                 "size": 46,
+2026-12-03T13:43:13.9500739Z                 "squash_merge_commit_message": "COMMIT_MESSAGES",
+2026-12-03T13:43:13.9501095Z                 "squash_merge_commit_title": "COMMIT_OR_PR_TITLE",
+2026-12-03T13:43:13.9501470Z                 "ssh_url": "git@github.com:Eshan-07/pipelinepilot.git",
+2026-12-03T13:43:13.9501803Z                 "stargazers_count": 0,
+2026-12-03T13:43:13.9502466Z                 "stargazers_url": "https://api.github.com/repos/Eshan-07/pipelinepilot/stargazers",
+2026-12-03T13:43:13.9503052Z                 "statuses_url": "https://api.github.com/repos/Eshan-07/pipelinepilot/statuses/{sha}",
+2026-12-03T13:43:13.9503997Z                 "subscribers_url": "https://api.github.com/repos/Eshan-07/pipelinepilot/subscribers",
+2026-12-03T13:43:13.9504595Z                 "subscription_url": "https://api.github.com/repos/Eshan-07/pipelinepilot/subscription",
+2026-12-03T13:43:13.9505111Z                 "svn_url": "https://github.com/Eshan-07/pipelinepilot",
+2026-12-03T13:43:13.9505570Z                 "tags_url": "https://api.github.com/repos/Eshan-07/pipelinepilot/tags",
+2026-12-03T13:43:13.9506406Z                 "teams_url": "https://api.github.com/repos/Eshan-07/pipelinepilot/teams",
+2026-12-03T13:43:13.9507228Z                 "topics": [],
+2026-12-03T13:43:13.9507881Z                 "trees_url": "https://api.github.com/repos/Eshan-07/pipelinepilot/git/trees{/sha}",
+2026-12-03T13:43:13.9508705Z                 "updated_at": "2026-12-02T17:01:27Z",
+2026-12-03T13:43:13.9509144Z                 "url": "https://api.github.com/repos/Eshan-07/pipelinepilot",
+2026-12-03T13:43:13.9509529Z                 "use_squash_pr_title_as_default": false,
+2026-12-03T13:43:13.9509846Z                 "visibility": "public",
+2026-12-03T13:43:13.9510109Z                 "watchers": 0,
+2026-12-03T13:43:13.9510350Z                 "watchers_count": 0,
+2026-12-03T13:43:13.9510631Z                 "web_commit_signoff_required": false
+2026-12-03T13:43:13.9510916Z               },
+2026-12-03T13:43:13.9511162Z               "sha": "dd1232d19fecea7d800b1c31908702b9583d95f0",
+2026-12-03T13:43:13.9511463Z               "user": {
+2026-12-03T13:43:13.9511803Z                 "avatar_url": "https://avatars.githubusercontent.com/u/145851434?v=4",
+2026-12-03T13:43:13.9512699Z                 "events_url": "https://api.github.com/users/Eshan-07/events{/privacy}",
+2026-12-03T13:43:13.9513489Z                 "followers_url": "https://api.github.com/users/Eshan-07/followers",
+2026-12-03T13:43:13.9514233Z                 "following_url": "https://api.github.com/users/Eshan-07/following{/other_user}",
+2026-12-03T13:43:13.9514739Z                 "gists_url": "https://api.github.com/users/Eshan-07/gists{/gist_id}",
+2026-12-03T13:43:13.9515120Z                 "gravatar_id": "",
+2026-12-03T13:43:13.9515416Z                 "html_url": "https://github.com/Eshan-07",
+2026-12-03T13:43:13.9515728Z                 "id": 145851434,
+2026-12-03T13:43:13.9515970Z                 "login": "Eshan-07",
+2026-12-03T13:43:13.9516238Z                 "node_id": "U_kgDOCLGEKg",
+2026-12-03T13:43:13.9516608Z                 "organizations_url": "https://api.github.com/users/Eshan-07/orgs",
+2026-12-03T13:43:13.9517136Z                 "received_events_url": "https://api.github.com/users/Eshan-07/received_events",
+2026-12-03T13:43:13.9517625Z                 "repos_url": "https://api.github.com/users/Eshan-07/repos",
+2026-12-03T13:43:13.9517974Z                 "site_admin": false,
+2026-12-03T13:43:13.9518364Z                 "starred_url": "https://api.github.com/users/Eshan-07/starred{/owner}{/repo}",
+2026-12-03T13:43:13.9518898Z                 "subscriptions_url": "https://api.github.com/users/Eshan-07/subscriptions",
+2026-12-03T13:43:13.9519486Z                 "type": "User",
+2026-12-03T13:43:13.9519779Z                 "url": "https://api.github.com/users/Eshan-07",
+2026-12-03T13:43:13.9520096Z                 "user_view_type": "public"
+2026-12-03T13:43:13.9520360Z               }
+2026-12-03T13:43:13.9520550Z             },
+2026-12-03T13:43:13.9520745Z             "body": null,
+2026-12-03T13:43:13.9520969Z             "changed_files": 1,
+2026-12-03T13:43:13.9521206Z             "closed_at": null,
+2026-12-03T13:43:13.9521439Z             "comments": 0,
+2026-12-03T13:43:13.9521839Z             "comments_url": "https://api.github.com/repos/Eshan-07/pipelinepilot/issues/13/comments",
+2026-12-03T13:43:13.9522538Z             "commits": 1,
+2026-12-03T13:43:13.9522925Z             "commits_url": "https://api.github.com/repos/Eshan-07/pipelinepilot/pulls/13/commits",
+2026-12-03T13:43:13.9523403Z             "created_at": "2026-12-03T13:42:32Z",
+2026-12-03T13:43:13.9523850Z             "deletions": 1,
+2026-12-03T13:43:13.9524189Z             "diff_url": "https://github.com/Eshan-07/pipelinepilot/pull/13.diff",
+2026-12-03T13:43:13.9524555Z             "draft": false,
+2026-12-03T13:43:13.9524776Z             "head": {
+2026-12-03T13:43:13.9525017Z               "label": "Eshan-07:fail/missing-env",
+2026-12-03T13:43:13.9525315Z               "ref": "fail/missing-env",
+2026-12-03T13:43:13.9525576Z               "repo": {
+2026-12-03T13:43:13.9525804Z                 "allow_auto_merge": false,
+2026-12-03T13:43:13.9526081Z                 "allow_forking": true,
+2026-12-03T13:43:13.9526352Z                 "allow_merge_commit": true,
+2026-12-03T13:43:13.9526636Z                 "allow_rebase_merge": true,
+2026-12-03T13:43:13.9526909Z                 "allow_squash_merge": true,
+2026-12-03T13:43:13.9527186Z                 "allow_update_branch": false,
+2026-12-03T13:43:13.9527650Z                 "archive_url": "https://api.github.com/repos/Eshan-07/pipelinepilot/{archive_format}{/ref}",
+2026-12-03T13:43:13.9528122Z                 "archived": false,
+2026-12-03T13:43:13.9528552Z                 "assignees_url": "https://api.github.com/repos/Eshan-07/pipelinepilot/assignees{/user}",
+2026-12-03T13:43:13.9529143Z                 "blobs_url": "https://api.github.com/repos/Eshan-07/pipelinepilot/git/blobs{/sha}",
+2026-12-03T13:43:13.9529734Z                 "branches_url": "https://api.github.com/repos/Eshan-07/pipelinepilot/branches{/branch}",
+2026-12-03T13:43:13.9530258Z                 "clone_url": "https://github.com/Eshan-07/pipelinepilot.git",
+2026-12-03T13:43:13.9530851Z                 "collaborators_url": "https://api.github.com/repos/Eshan-07/pipelinepilot/collaborators{/collaborator}",
+2026-12-03T13:43:13.9531519Z                 "comments_url": "https://api.github.com/repos/Eshan-07/pipelinepilot/comments{/number}",
+2026-12-03T13:43:13.9532377Z                 "commits_url": "https://api.github.com/repos/Eshan-07/pipelinepilot/commits{/sha}",
+2026-12-03T13:43:13.9533363Z                 "compare_url": "https://api.github.com/repos/Eshan-07/pipelinepilot/compare/{base}...{head}",
+2026-12-03T13:43:13.9534036Z                 "contents_url": "https://api.github.com/repos/Eshan-07/pipelinepilot/contents/{+path}",
+2026-12-03T13:43:13.9534637Z                 "contributors_url": "https://api.github.com/repos/Eshan-07/pipelinepilot/contributors",
+2026-12-03T13:43:13.9535093Z                 "created_at": "2026-12-02T16:55:29Z",
+2026-12-03T13:43:13.9535389Z                 "default_branch": "main",
+2026-12-03T13:43:13.9535671Z                 "delete_branch_on_merge": false,
+2026-12-03T13:43:13.9536112Z                 "deployments_url": "https://api.github.com/repos/Eshan-07/pipelinepilot/deployments",
+2026-12-03T13:43:13.9536549Z                 "description": null,
+2026-12-03T13:43:13.9536806Z                 "disabled": false,
+2026-12-03T13:43:13.9537198Z                 "downloads_url": "https://api.github.com/repos/Eshan-07/pipelinepilot/downloads",
+2026-12-03T13:43:13.9537741Z                 "events_url": "https://api.github.com/repos/Eshan-07/pipelinepilot/events",
+2026-12-03T13:43:13.9538302Z                 "fork": false,
+2026-12-03T13:43:13.9538544Z                 "forks": 0,
+2026-12-03T13:43:13.9538777Z                 "forks_count": 0,
+2026-12-03T13:43:13.9539141Z                 "forks_url": "https://api.github.com/repos/Eshan-07/pipelinepilot/forks",
+2026-12-03T13:43:13.9539559Z                 "full_name": "Eshan-07/pipelinepilot",
+2026-12-03T13:43:13.9540058Z                 "git_commits_url": "https://api.github.com/repos/Eshan-07/pipelinepilot/git/commits{/sha}",
+2026-12-03T13:43:13.9540683Z                 "git_refs_url": "https://api.github.com/repos/Eshan-07/pipelinepilot/git/refs{/sha}",
+2026-12-03T13:43:13.9541484Z                 "git_tags_url": "https://api.github.com/repos/Eshan-07/pipelinepilot/git/tags{/sha}",
+2026-12-03T13:43:13.9542524Z                 "git_url": "git://github.com/Eshan-07/pipelinepilot.git",
+2026-12-03T13:43:13.9543120Z                 "has_discussions": false,
+2026-12-03T13:43:13.9543896Z                 "has_downloads": false,
+2026-12-03T13:43:13.9544343Z                 "has_issues": true,
+2026-12-03T13:43:13.9544639Z                 "has_pages": false,
+2026-12-03T13:43:13.9544893Z                 "has_projects": true,
+2026-12-03T13:43:13.9545164Z                 "has_pull_requests": true,
+2026-12-03T13:43:13.9545431Z                 "has_wiki": true,
+2026-12-03T13:43:13.9545678Z                 "homepage": null,
+2026-12-03T13:43:13.9546051Z                 "hooks_url": "https://api.github.com/repos/Eshan-07/pipelinepilot/hooks",
+2026-12-03T13:43:13.9546517Z                 "html_url": "https://github.com/Eshan-07/pipelinepilot",
+2026-12-03T13:43:13.9546862Z                 "id": 1481030982,
+2026-12-03T13:43:13.9547106Z                 "is_template": false,
+2026-12-03T13:43:13.9547584Z                 "issue_comment_url": "https://api.github.com/repos/Eshan-07/pipelinepilot/issues/comments{/number}",
+2026-12-03T13:43:13.9548270Z                 "issue_events_url": "https://api.github.com/repos/Eshan-07/pipelinepilot/issues/events{/number}",
+2026-12-03T13:43:13.9548898Z                 "issues_url": "https://api.github.com/repos/Eshan-07/pipelinepilot/issues{/number}",
+2026-12-03T13:43:13.9549459Z                 "keys_url": "https://api.github.com/repos/Eshan-07/pipelinepilot/keys{/key_id}",
+2026-12-03T13:43:13.9550008Z                 "labels_url": "https://api.github.com/repos/Eshan-07/pipelinepilot/labels{/name}",
+2026-12-03T13:43:13.9550440Z                 "language": "Dockerfile",
+2026-12-03T13:43:13.9550863Z                 "languages_url": "https://api.github.com/repos/Eshan-07/pipelinepilot/languages",
+2026-12-03T13:43:13.9551283Z                 "license": null,
+2026-12-03T13:43:13.9551556Z                 "merge_commit_message": "PR_TITLE",
+2026-12-03T13:43:13.9551873Z                 "merge_commit_title": "MERGE_MESSAGE",
+2026-12-03T13:43:13.9552647Z                 "merges_url": "https://api.github.com/repos/Eshan-07/pipelinepilot/merges",
+2026-12-03T13:43:13.9553462Z                 "milestones_url": "https://api.github.com/repos/Eshan-07/pipelinepilot/milestones{/number}",
+2026-12-03T13:43:13.9553928Z                 "mirror_url": null,
+2026-12-03T13:43:13.9554198Z                 "name": "pipelinepilot",
+2026-12-03T13:43:13.9554476Z                 "node_id": "R_kgDOWEa9Rg",
+2026-12-03T13:43:13.9555030Z                 "notifications_url": "https://api.github.com/repos/Eshan-07/pipelinepilot/notifications{?since,all,participating}",
+2026-12-03T13:43:13.9555586Z                 "open_issues": 13,
+2026-12-03T13:43:13.9555841Z                 "open_issues_count": 13,
+2026-12-03T13:43:13.9556099Z                 "owner": {
+2026-12-03T13:43:13.9556452Z                   "avatar_url": "https://avatars.githubusercontent.com/u/145851434?v=4",
+2026-12-03T13:43:13.9556962Z                   "events_url": "https://api.github.com/users/Eshan-07/events{/privacy}",
+2026-12-03T13:43:13.9557450Z                   "followers_url": "https://api.github.com/users/Eshan-07/followers",
+2026-12-03T13:43:13.9558116Z                   "following_url": "https://api.github.com/users/Eshan-07/following{/other_user}",
+2026-12-03T13:43:13.9558644Z                   "gists_url": "https://api.github.com/users/Eshan-07/gists{/gist_id}",
+2026-12-03T13:43:13.9559020Z                   "gravatar_id": "",
+2026-12-03T13:43:13.9559315Z                   "html_url": "https://github.com/Eshan-07",
+2026-12-03T13:43:13.9559622Z                   "id": 145851434,
+2026-12-03T13:43:13.9559874Z                   "login": "Eshan-07",
+2026-12-03T13:43:13.9560144Z                   "node_id": "U_kgDOCLGEKg",
+2026-12-03T13:43:13.9560529Z                   "organizations_url": "https://api.github.com/users/Eshan-07/orgs",
+2026-12-03T13:43:13.9561054Z                   "received_events_url": "https://api.github.com/users/Eshan-07/received_events",
+2026-12-03T13:43:13.9561546Z                   "repos_url": "https://api.github.com/users/Eshan-07/repos",
+2026-12-03T13:43:13.9561908Z                   "site_admin": false,
+2026-12-03T13:43:13.9562759Z                   "starred_url": "https://api.github.com/users/Eshan-07/starred{/owner}{/repo}",
+2026-12-03T13:43:13.9563308Z                   "subscriptions_url": "https://api.github.com/users/Eshan-07/subscriptions",
+2026-12-03T13:43:13.9563723Z                   "type": "User",
+2026-12-03T13:43:13.9564016Z                   "url": "https://api.github.com/users/Eshan-07",
+2026-12-03T13:43:13.9564348Z                   "user_view_type": "public"
+2026-12-03T13:43:13.9564609Z                 },
+2026-12-03T13:43:13.9564823Z                 "private": false,
+2026-12-03T13:43:13.9565095Z                 "pull_request_creation_policy": "all",
+2026-12-03T13:43:13.9565541Z                 "pulls_url": "https://api.github.com/repos/Eshan-07/pipelinepilot/pulls{/number}",
+2026-12-03T13:43:13.9565979Z                 "pushed_at": "2026-12-03T13:39:11Z",
+2026-12-03T13:43:13.9566416Z                 "releases_url": "https://api.github.com/repos/Eshan-07/pipelinepilot/releases{/id}",
+2026-12-03T13:43:13.9566851Z                 "size": 46,
+2026-12-03T13:43:13.9567133Z                 "squash_merge_commit_message": "COMMIT_MESSAGES",
+2026-12-03T13:43:13.9567496Z                 "squash_merge_commit_title": "COMMIT_OR_PR_TITLE",
+2026-12-03T13:43:13.9567874Z                 "ssh_url": "git@github.com:Eshan-07/pipelinepilot.git",
+2026-12-03T13:43:13.9568217Z                 "stargazers_count": 0,
+2026-12-03T13:43:13.9568645Z                 "stargazers_url": "https://api.github.com/repos/Eshan-07/pipelinepilot/stargazers",
+2026-12-03T13:43:13.9569240Z                 "statuses_url": "https://api.github.com/repos/Eshan-07/pipelinepilot/statuses/{sha}",
+2026-12-03T13:43:13.9569829Z                 "subscribers_url": "https://api.github.com/repos/Eshan-07/pipelinepilot/subscribers",
+2026-12-03T13:43:13.9570430Z                 "subscription_url": "https://api.github.com/repos/Eshan-07/pipelinepilot/subscription",
+2026-12-03T13:43:13.9570936Z                 "svn_url": "https://github.com/Eshan-07/pipelinepilot",
+2026-12-03T13:43:13.9571391Z                 "tags_url": "https://api.github.com/repos/Eshan-07/pipelinepilot/tags",
+2026-12-03T13:43:13.9571898Z                 "teams_url": "https://api.github.com/repos/Eshan-07/pipelinepilot/teams",
+2026-12-03T13:43:13.9572515Z                 "topics": [],
+2026-12-03T13:43:13.9573011Z                 "trees_url": "https://api.github.com/repos/Eshan-07/pipelinepilot/git/trees{/sha}",
+2026-12-03T13:43:13.9573451Z                 "updated_at": "2026-12-02T17:01:27Z",
+2026-12-03T13:43:13.9573815Z                 "url": "https://api.github.com/repos/Eshan-07/pipelinepilot",
+2026-12-03T13:43:13.9574198Z                 "use_squash_pr_title_as_default": false,
+2026-12-03T13:43:13.9574498Z                 "visibility": "public",
+2026-12-03T13:43:13.9574761Z                 "watchers": 0,
+2026-12-03T13:43:13.9575002Z                 "watchers_count": 0,
+2026-12-03T13:43:13.9575284Z                 "web_commit_signoff_required": false
+2026-12-03T13:43:13.9575566Z               },
+2026-12-03T13:43:13.9575966Z               "sha": "ab059b2e97b83292069ce3747494b44adebd6d59",
+2026-12-03T13:43:13.9576287Z               "user": {
+2026-12-03T13:43:13.9576636Z                 "avatar_url": "https://avatars.githubusercontent.com/u/145851434?v=4",
+2026-12-03T13:43:13.9577137Z                 "events_url": "https://api.github.com/users/Eshan-07/events{/privacy}",
+2026-12-03T13:43:13.9577631Z                 "followers_url": "https://api.github.com/users/Eshan-07/followers",
+2026-12-03T13:43:13.9578143Z                 "following_url": "https://api.github.com/users/Eshan-07/following{/other_user}",
+2026-12-03T13:43:13.9578653Z                 "gists_url": "https://api.github.com/users/Eshan-07/gists{/gist_id}",
+2026-12-03T13:43:13.9579026Z                 "gravatar_id": "",
+2026-12-03T13:43:13.9579314Z                 "html_url": "https://github.com/Eshan-07",
+2026-12-03T13:43:13.9579621Z                 "id": 145851434,
+2026-12-03T13:43:13.9579864Z                 "login": "Eshan-07",
+2026-12-03T13:43:13.9580268Z                 "node_id": "U_kgDOCLGEKg",
+2026-12-03T13:43:13.9580640Z                 "organizations_url": "https://api.github.com/users/Eshan-07/orgs",
+2026-12-03T13:43:13.9581194Z                 "received_events_url": "https://api.github.com/users/Eshan-07/received_events",
+2026-12-03T13:43:13.9581684Z                 "repos_url": "https://api.github.com/users/Eshan-07/repos",
+2026-12-03T13:43:13.9582214Z                 "site_admin": false,
+2026-12-03T13:43:13.9582612Z                 "starred_url": "https://api.github.com/users/Eshan-07/starred{/owner}{/repo}",
+2026-12-03T13:43:13.9583154Z                 "subscriptions_url": "https://api.github.com/users/Eshan-07/subscriptions",
+2026-12-03T13:43:13.9583559Z                 "type": "User",
+2026-12-03T13:43:13.9583845Z                 "url": "https://api.github.com/users/Eshan-07",
+2026-12-03T13:43:13.9584184Z                 "user_view_type": "public"
+2026-12-03T13:43:13.9584441Z               }
+2026-12-03T13:43:13.9584648Z             },
+2026-12-03T13:43:13.9584944Z             "html_url": "https://github.com/Eshan-07/pipelinepilot/pull/13",
+2026-12-03T13:43:13.9585307Z             "id": 5627675215,
+2026-12-03T13:43:13.9585669Z             "issue_url": "https://api.github.com/repos/Eshan-07/pipelinepilot/issues/13",
+2026-12-03T13:43:13.9586083Z             "labels": [],
+2026-12-03T13:43:13.9586317Z             "locked": false,
+2026-12-03T13:43:13.9586565Z             "maintainer_can_modify": false,
+2026-12-03T13:43:13.9586852Z             "merge_commit_sha": null,
+2026-12-03T13:43:13.9587122Z             "mergeable": null,
+2026-12-03T13:43:13.9587375Z             "mergeable_state": "unknown",
+2026-12-03T13:43:13.9587648Z             "merged": false,
+2026-12-03T13:43:13.9587880Z             "merged_at": null,
+2026-12-03T13:43:13.9588122Z             "merged_by": null,
+2026-12-03T13:43:13.9588351Z             "milestone": null,
+2026-12-03T13:43:13.9588617Z             "node_id": "PR_kwDOWEa9Rs8AAAABT2-CTw",
+2026-12-03T13:43:13.9588916Z             "number": 13,
+2026-12-03T13:43:13.9589254Z             "patch_url": "https://github.com/Eshan-07/pipelinepilot/pull/13.patch",
+2026-12-03T13:43:13.9589637Z             "rebaseable": null,
+2026-12-03T13:43:13.9589889Z             "requested_reviewers": [],
+2026-12-03T13:43:13.9590159Z             "requested_teams": [],
+2026-12-03T13:43:13.9590621Z             "review_comment_url": "https://api.github.com/repos/Eshan-07/pipelinepilot/pulls/comments{/number}",
+2026-12-03T13:43:13.9591109Z             "review_comments": 0,
+2026-12-03T13:43:13.9591552Z             "review_comments_url": "https://api.github.com/repos/Eshan-07/pipelinepilot/pulls/13/comments",
+2026-12-03T13:43:13.9592219Z             "state": "open",
+2026-12-03T13:43:13.9592804Z             "statuses_url": "https://api.github.com/repos/Eshan-07/pipelinepilot/statuses/ab059b2e97b83292069ce3747494b44adebd6d59",
+2026-12-03T13:43:13.9593470Z             "title": "break: container requires DATABASE_URL which is never set",
+2026-12-03T13:43:13.9593863Z             "updated_at": "2026-12-03T13:42:32Z",
+2026-12-03T13:43:13.9594427Z             "url": "https://api.github.com/repos/Eshan-07/pipelinepilot/pulls/13",
+2026-12-03T13:43:13.9594805Z             "user": {
+2026-12-03T13:43:13.9595136Z               "avatar_url": "https://avatars.githubusercontent.com/u/145851434?v=4",
+2026-12-03T13:43:13.9595633Z               "events_url": "https://api.github.com/users/Eshan-07/events{/privacy}",
+2026-12-03T13:43:13.9596110Z               "followers_url": "https://api.github.com/users/Eshan-07/followers",
+2026-12-03T13:43:13.9596624Z               "following_url": "https://api.github.com/users/Eshan-07/following{/other_user}",
+2026-12-03T13:43:13.9597141Z               "gists_url": "https://api.github.com/users/Eshan-07/gists{/gist_id}",
+2026-12-03T13:43:13.9597516Z               "gravatar_id": "",
+2026-12-03T13:43:13.9597802Z               "html_url": "https://github.com/Eshan-07",
+2026-12-03T13:43:13.9598109Z               "id": 145851434,
+2026-12-03T13:43:13.9598481Z               "login": "Eshan-07",
+2026-12-03T13:43:13.9598748Z               "node_id": "U_kgDOCLGEKg",
+2026-12-03T13:43:13.9599118Z               "organizations_url": "https://api.github.com/users/Eshan-07/orgs",
+2026-12-03T13:43:13.9599627Z               "received_events_url": "https://api.github.com/users/Eshan-07/received_events",
+2026-12-03T13:43:13.9600124Z               "repos_url": "https://api.github.com/users/Eshan-07/repos",
+2026-12-03T13:43:13.9600480Z               "site_admin": false,
+2026-12-03T13:43:13.9600862Z               "starred_url": "https://api.github.com/users/Eshan-07/starred{/owner}{/repo}",
+2026-12-03T13:43:13.9601393Z               "subscriptions_url": "https://api.github.com/users/Eshan-07/subscriptions",
+2026-12-03T13:43:13.9601798Z               "type": "User",
+2026-12-03T13:43:13.9602327Z               "url": "https://api.github.com/users/Eshan-07",
+2026-12-03T13:43:13.9602654Z               "user_view_type": "public"
+2026-12-03T13:43:13.9602920Z             }
+2026-12-03T13:43:13.9603112Z           },
+2026-12-03T13:43:13.9603344Z           "repository": {
+2026-12-03T13:43:13.9603598Z             "allow_forking": true,
+2026-12-03T13:43:13.9604027Z             "archive_url": "https://api.github.com/repos/Eshan-07/pipelinepilot/{archive_format}{/ref}",
+2026-12-03T13:43:13.9604477Z             "archived": false,
+2026-12-03T13:43:13.9604880Z             "assignees_url": "https://api.github.com/repos/Eshan-07/pipelinepilot/assignees{/user}",
+2026-12-03T13:43:13.9605458Z             "blobs_url": "https://api.github.com/repos/Eshan-07/pipelinepilot/git/blobs{/sha}",
+2026-12-03T13:43:13.9606031Z             "branches_url": "https://api.github.com/repos/Eshan-07/pipelinepilot/branches{/branch}",
+2026-12-03T13:43:13.9606546Z             "clone_url": "https://github.com/Eshan-07/pipelinepilot.git",
+2026-12-03T13:43:13.9607125Z             "collaborators_url": "https://api.github.com/repos/Eshan-07/pipelinepilot/collaborators{/collaborator}",
+2026-12-03T13:43:13.9607795Z             "comments_url": "https://api.github.com/repos/Eshan-07/pipelinepilot/comments{/number}",
+2026-12-03T13:43:13.9608371Z             "commits_url": "https://api.github.com/repos/Eshan-07/pipelinepilot/commits{/sha}",
+2026-12-03T13:43:13.9608964Z             "compare_url": "https://api.github.com/repos/Eshan-07/pipelinepilot/compare/{base}...{head}",
+2026-12-03T13:43:13.9609576Z             "contents_url": "https://api.github.com/repos/Eshan-07/pipelinepilot/contents/{+path}",
+2026-12-03T13:43:13.9610169Z             "contributors_url": "https://api.github.com/repos/Eshan-07/pipelinepilot/contributors",
+2026-12-03T13:43:13.9610617Z             "created_at": "2026-12-02T16:55:29Z",
+2026-12-03T13:43:13.9610903Z             "default_branch": "main",
+2026-12-03T13:43:13.9611322Z             "deployments_url": "https://api.github.com/repos/Eshan-07/pipelinepilot/deployments",
+2026-12-03T13:43:13.9611765Z             "description": null,
+2026-12-03T13:43:13.9612313Z             "disabled": false,
+2026-12-03T13:43:13.9612967Z             "downloads_url": "https://api.github.com/repos/Eshan-07/pipelinepilot/downloads",
+2026-12-03T13:43:13.9613522Z             "events_url": "https://api.github.com/repos/Eshan-07/pipelinepilot/events",
+2026-12-03T13:43:13.9613919Z             "fork": false,
+2026-12-03T13:43:13.9614141Z             "forks": 0,
+2026-12-03T13:43:13.9614362Z             "forks_count": 0,
+2026-12-03T13:43:13.9614715Z             "forks_url": "https://api.github.com/repos/Eshan-07/pipelinepilot/forks",
+2026-12-03T13:43:13.9615133Z             "full_name": "Eshan-07/pipelinepilot",
+2026-12-03T13:43:13.9615610Z             "git_commits_url": "https://api.github.com/repos/Eshan-07/pipelinepilot/git/commits{/sha}",
+2026-12-03T13:43:13.9616203Z             "git_refs_url": "https://api.github.com/repos/Eshan-07/pipelinepilot/git/refs{/sha}",
+2026-12-03T13:43:13.9616767Z             "git_tags_url": "https://api.github.com/repos/Eshan-07/pipelinepilot/git/tags{/sha}",
+2026-12-03T13:43:13.9617402Z             "git_url": "git://github.com/Eshan-07/pipelinepilot.git",
+2026-12-03T13:43:13.9617757Z             "has_discussions": false,
+2026-12-03T13:43:13.9618025Z             "has_downloads": false,
+2026-12-03T13:43:13.9618282Z             "has_issues": true,
+2026-12-03T13:43:13.9618527Z             "has_pages": false,
+2026-12-03T13:43:13.9618773Z             "has_projects": true,
+2026-12-03T13:43:13.9619043Z             "has_pull_requests": true,
+2026-12-03T13:43:13.9619304Z             "has_wiki": true,
+2026-12-03T13:43:13.9619541Z             "homepage": null,
+2026-12-03T13:43:13.9619895Z             "hooks_url": "https://api.github.com/repos/Eshan-07/pipelinepilot/hooks",
+2026-12-03T13:43:13.9620347Z             "html_url": "https://github.com/Eshan-07/pipelinepilot",
+2026-12-03T13:43:13.9620676Z             "id": 1481030982,
+2026-12-03T13:43:13.9620915Z             "is_template": false,
+2026-12-03T13:43:13.9621369Z             "issue_comment_url": "https://api.github.com/repos/Eshan-07/pipelinepilot/issues/comments{/number}",
+2026-12-03T13:43:13.9622164Z             "issue_events_url": "https://api.github.com/repos/Eshan-07/pipelinepilot/issues/events{/number}",
+2026-12-03T13:43:13.9622788Z             "issues_url": "https://api.github.com/repos/Eshan-07/pipelinepilot/issues{/number}",
+2026-12-03T13:43:13.9623338Z             "keys_url": "https://api.github.com/repos/Eshan-07/pipelinepilot/keys{/key_id}",
+2026-12-03T13:43:13.9623884Z             "labels_url": "https://api.github.com/repos/Eshan-07/pipelinepilot/labels{/name}",
+2026-12-03T13:43:13.9624307Z             "language": "Dockerfile",
+2026-12-03T13:43:13.9624703Z             "languages_url": "https://api.github.com/repos/Eshan-07/pipelinepilot/languages",
+2026-12-03T13:43:13.9625113Z             "license": null,
+2026-12-03T13:43:13.9625469Z             "merges_url": "https://api.github.com/repos/Eshan-07/pipelinepilot/merges",
+2026-12-03T13:43:13.9626052Z             "milestones_url": "https://api.github.com/repos/Eshan-07/pipelinepilot/milestones{/number}",
+2026-12-03T13:43:13.9626516Z             "mirror_url": null,
+2026-12-03T13:43:13.9626769Z             "name": "pipelinepilot",
+2026-12-03T13:43:13.9627038Z             "node_id": "R_kgDOWEa9Rg",
+2026-12-03T13:43:13.9627571Z             "notifications_url": "https://api.github.com/repos/Eshan-07/pipelinepilot/notifications{?since,all,participating}",
+2026-12-03T13:43:13.9628121Z             "open_issues": 13,
+2026-12-03T13:43:13.9628364Z             "open_issues_count": 13,
+2026-12-03T13:43:13.9628611Z             "owner": {
+2026-12-03T13:43:13.9628943Z               "avatar_url": "https://avatars.githubusercontent.com/u/145851434?v=4",
+2026-12-03T13:43:13.9629434Z               "events_url": "https://api.github.com/users/Eshan-07/events{/privacy}",
+2026-12-03T13:43:13.9629923Z               "followers_url": "https://api.github.com/users/Eshan-07/followers",
+2026-12-03T13:43:13.9630428Z               "following_url": "https://api.github.com/users/Eshan-07/following{/other_user}",
+2026-12-03T13:43:13.9631067Z               "gists_url": "https://api.github.com/users/Eshan-07/gists{/gist_id}",
+2026-12-03T13:43:13.9631450Z               "gravatar_id": "",
+2026-12-03T13:43:13.9631737Z               "html_url": "https://github.com/Eshan-07",
+2026-12-03T13:43:13.9632124Z               "id": 145851434,
+2026-12-03T13:43:13.9632486Z               "login": "Eshan-07",
+2026-12-03T13:43:13.9632748Z               "node_id": "U_kgDOCLGEKg",
+2026-12-03T13:43:13.9633117Z               "organizations_url": "https://api.github.com/users/Eshan-07/orgs",
+2026-12-03T13:43:13.9633676Z               "received_events_url": "https://api.github.com/users/Eshan-07/received_events",
+2026-12-03T13:43:13.9634161Z               "repos_url": "https://api.github.com/users/Eshan-07/repos",
+2026-12-03T13:43:13.9634514Z               "site_admin": false,
+2026-12-03T13:43:13.9634894Z               "starred_url": "https://api.github.com/users/Eshan-07/starred{/owner}{/repo}",
+2026-12-03T13:43:13.9635423Z               "subscriptions_url": "https://api.github.com/users/Eshan-07/subscriptions",
+2026-12-03T13:43:13.9635981Z               "type": "User",
+2026-12-03T13:43:13.9636267Z               "url": "https://api.github.com/users/Eshan-07",
+2026-12-03T13:43:13.9636591Z               "user_view_type": "public"
+2026-12-03T13:43:13.9636852Z             },
+2026-12-03T13:43:13.9637059Z             "private": false,
+2026-12-03T13:43:13.9637324Z             "pull_request_creation_policy": "all",
+2026-12-03T13:43:13.9637762Z             "pulls_url": "https://api.github.com/repos/Eshan-07/pipelinepilot/pulls{/number}",
+2026-12-03T13:43:13.9638192Z             "pushed_at": "2026-12-03T13:39:11Z",
+2026-12-03T13:43:13.9638618Z             "releases_url": "https://api.github.com/repos/Eshan-07/pipelinepilot/releases{/id}",
+2026-12-03T13:43:13.9639034Z             "size": 46,
+2026-12-03T13:43:13.9639312Z             "ssh_url": "git@github.com:Eshan-07/pipelinepilot.git",
+2026-12-03T13:43:13.9639641Z             "stargazers_count": 0,
+2026-12-03T13:43:13.9640048Z             "stargazers_url": "https://api.github.com/repos/Eshan-07/pipelinepilot/stargazers",
+2026-12-03T13:43:13.9640625Z             "statuses_url": "https://api.github.com/repos/Eshan-07/pipelinepilot/statuses/{sha}",
+2026-12-03T13:43:13.9641199Z             "subscribers_url": "https://api.github.com/repos/Eshan-07/pipelinepilot/subscribers",
+2026-12-03T13:43:13.9641781Z             "subscription_url": "https://api.github.com/repos/Eshan-07/pipelinepilot/subscription",
+2026-12-03T13:43:13.9642477Z             "svn_url": "https://github.com/Eshan-07/pipelinepilot",
+2026-12-03T13:43:13.9642909Z             "tags_url": "https://api.github.com/repos/Eshan-07/pipelinepilot/tags",
+2026-12-03T13:43:13.9643402Z             "teams_url": "https://api.github.com/repos/Eshan-07/pipelinepilot/teams",
+2026-12-03T13:43:13.9643784Z             "topics": [],
+2026-12-03T13:43:13.9644155Z             "trees_url": "https://api.github.com/repos/Eshan-07/pipelinepilot/git/trees{/sha}",
+2026-12-03T13:43:13.9644589Z             "updated_at": "2026-12-02T17:01:27Z",
+2026-12-03T13:43:13.9644949Z             "url": "https://api.github.com/repos/Eshan-07/pipelinepilot",
+2026-12-03T13:43:13.9645308Z             "visibility": "public",
+2026-12-03T13:43:13.9645571Z             "watchers": 0,
+2026-12-03T13:43:13.9645810Z             "watchers_count": 0,
+2026-12-03T13:43:13.9646075Z             "web_commit_signoff_required": false
+2026-12-03T13:43:13.9646344Z           },
+2026-12-03T13:43:13.9646534Z           "sender": {
+2026-12-03T13:43:13.9646862Z             "avatar_url": "https://avatars.githubusercontent.com/u/145851434?v=4",
+2026-12-03T13:43:13.9647358Z             "events_url": "https://api.github.com/users/Eshan-07/events{/privacy}",
+2026-12-03T13:43:13.9647844Z             "followers_url": "https://api.github.com/users/Eshan-07/followers",
+2026-12-03T13:43:13.9648349Z             "following_url": "https://api.github.com/users/Eshan-07/following{/other_user}",
+2026-12-03T13:43:13.9648855Z             "gists_url": "https://api.github.com/users/Eshan-07/gists{/gist_id}",
+2026-12-03T13:43:13.9649350Z             "gravatar_id": "",
+2026-12-03T13:43:13.9649631Z             "html_url": "https://github.com/Eshan-07",
+2026-12-03T13:43:13.9649927Z             "id": 145851434,
+2026-12-03T13:43:13.9658824Z             "login": "Eshan-07",
+2026-12-03T13:43:13.9659120Z             "node_id": "U_kgDOCLGEKg",
+2026-12-03T13:43:13.9659517Z             "organizations_url": "https://api.github.com/users/Eshan-07/orgs",
+2026-12-03T13:43:13.9660038Z             "received_events_url": "https://api.github.com/users/Eshan-07/received_events",
+2026-12-03T13:43:13.9660515Z             "repos_url": "https://api.github.com/users/Eshan-07/repos",
+2026-12-03T13:43:13.9660856Z             "site_admin": false,
+2026-12-03T13:43:13.9661230Z             "starred_url": "https://api.github.com/users/Eshan-07/starred{/owner}{/repo}",
+2026-12-03T13:43:13.9661751Z             "subscriptions_url": "https://api.github.com/users/Eshan-07/subscriptions",
+2026-12-03T13:43:13.9662621Z             "type": "User",
+2026-12-03T13:43:13.9662918Z             "url": "https://api.github.com/users/Eshan-07",
+2026-12-03T13:43:13.9663245Z             "user_view_type": "public"
+2026-12-03T13:43:13.9663498Z           }
+2026-12-03T13:43:13.9663685Z         },
+2026-12-03T13:43:13.9663887Z         "github_job": "docker-build",
+2026-12-03T13:43:13.9664162Z         "github_ref": "refs/pull/13/merge",
+2026-12-03T13:43:13.9664444Z         "github_ref_name": "13/merge",
+2026-12-03T13:43:13.9664715Z         "github_ref_protected": "false",
+2026-12-03T13:43:13.9664982Z         "github_ref_type": "branch",
+2026-12-03T13:43:13.9665279Z         "github_repository": "Eshan-07/pipelinepilot",
+2026-12-03T13:43:13.9665595Z         "github_repository_id": "1481030982",
+2026-12-03T13:43:13.9665890Z         "github_repository_owner": "Eshan-07",
+2026-12-03T13:43:13.9666190Z         "github_repository_owner_id": "145851434",
+2026-12-03T13:43:13.9666490Z         "github_run_attempt": "1",
+2026-12-03T13:43:13.9666753Z         "github_run_id": "47118552737",
+2026-12-03T13:43:13.9667018Z         "github_run_number": "17",
+2026-12-03T13:43:13.9667275Z         "github_runner_arch": "X64",
+2026-12-03T13:43:13.9667571Z         "github_runner_environment": "github-hosted",
+2026-12-03T13:43:13.9667883Z         "github_runner_image_os": "ubuntu24",
+2026-12-03T13:43:13.9668202Z         "github_runner_image_version": "20261129.29.1",
+2026-12-03T13:43:13.9668535Z         "github_runner_name": "GitHub Actions 1000000120",
+2026-12-03T13:43:13.9668839Z         "github_runner_os": "Linux",
+2026-12-03T13:43:13.9669206Z         "github_runner_tracking_id": "github_f94cc940-3386-441c-b34d-ae1a513eb430",
+2026-12-03T13:43:13.9669639Z         "github_server_url": "https://github.com",
+2026-12-03T13:43:13.9669964Z         "github_triggering_actor": "Eshan-07",
+2026-12-03T13:43:13.9670251Z         "github_workflow": "CI",
+2026-12-03T13:43:13.9670683Z         "github_workflow_ref": "Eshan-07/pipelinepilot/.github/workflows/ci.yml@refs/pull/13/merge",
+2026-12-03T13:43:13.9671237Z         "github_workflow_sha": "98b39a83de5c7d62d5900d6963caeb809c242e15",
+2026-12-03T13:43:13.9671606Z         "platform": "linux/amd64"
+2026-12-03T13:43:13.9671846Z       }
+2026-12-03T13:43:13.9672278Z     }
+2026-12-03T13:43:13.9672489Z   },
+2026-12-03T13:43:13.9673042Z   "buildx.build.ref": "builder-b1073353-852e-4837-9c1f-783cbb388a06/builder-b1073353-852e-4837-9c1f-783cbb388a060/kbhygjppn283c8035zscm29he",
+2026-12-03T13:43:13.9673906Z   "containerimage.config.digest": "sha256:f382ff1759da329fe2ee76920923e3ac21ee56757db5a6c977d9f5c04f0d126e",
+2026-12-03T13:43:13.9674426Z   "containerimage.descriptor": {
+2026-12-03T13:43:13.9674761Z     "mediaType": "application/vnd.oci.image.manifest.v1+json",
+2026-12-03T13:43:13.9675249Z     "digest": "sha256:ed5c04281c91a79e34619bff6e10da4d5a1d209740b128660aa16cbed2a7b646",
+2026-12-03T13:43:13.9675662Z     "size": 1811,
+2026-12-03T13:43:13.9675865Z     "annotations": {
+2026-12-03T13:43:13.9676153Z       "org.opencontainers.image.created": "2026-12-03T13:43:09Z"
+2026-12-03T13:43:13.9676485Z     },
+2026-12-03T13:43:13.9676814Z     "platform": {
+2026-12-03T13:43:13.9677042Z       "architecture": "amd64",
+2026-12-03T13:43:13.9677274Z       "os": "linux"
+2026-12-03T13:43:13.9677469Z     }
+2026-12-03T13:43:13.9677643Z   },
+2026-12-03T13:43:13.9678044Z   "containerimage.digest": "sha256:ed5c04281c91a79e34619bff6e10da4d5a1d209740b128660aa16cbed2a7b646",
+2026-12-03T13:43:13.9678556Z   "image.name": "docker.io/library/sample-app:ci"
+2026-12-03T13:43:13.9678846Z }
+2026-12-03T13:43:13.9679339Z ##[endgroup]
+2026-12-03T13:43:13.9679682Z ##[group]Reference
+2026-12-03T13:43:13.9680167Z builder-b1073353-852e-4837-9c1f-783cbb388a06/builder-b1073353-852e-4837-9c1f-783cbb388a060/kbhygjppn283c8035zscm29he
+2026-12-03T13:43:13.9680841Z ##[endgroup]
+2026-12-03T13:43:13.9681186Z ##[group]Check build summary support
+2026-12-03T13:43:13.9681596Z Build summary supported!
+2026-12-03T13:43:13.9681961Z ##[endgroup]
+2026-12-03T13:43:13.9734661Z ##[group]Run docker run -d --name sample-app -p 8000:8000 sample-app:ci
+2026-12-03T13:43:13.9735479Z [36;1mdocker run -d --name sample-app -p 8000:8000 sample-app:ci[0m
+2026-12-03T13:43:13.9735860Z [36;1mfor i in $(seq 1 15); do[0m
+2026-12-03T13:43:13.9736161Z [36;1m  curl -fs localhost:8000/health && exit 0[0m
+2026-12-03T13:43:13.9736466Z [36;1m  sleep 1[0m
+2026-12-03T13:43:13.9736675Z [36;1mdone[0m
+2026-12-03T13:43:13.9736891Z [36;1mdocker logs sample-app[0m
+2026-12-03T13:43:13.9737144Z [36;1mexit 1[0m
+2026-12-03T13:43:13.9785383Z shell: /usr/bin/bash -e {0}
+2026-12-03T13:43:13.9785663Z ##[endgroup]
+2026-12-03T13:43:14.0157637Z a3beca5112c7720f1f6d6e2796a4df12831dd011cb2720c45463125a00621ec1
+2026-12-03T13:43:29.2992478Z FATAL: required environment variable DATABASE_URL is not set
+2026-12-03T13:43:29.3016305Z ##[error]Process completed with exit code 1.
+2026-12-03T13:43:29.3134907Z Post job cleanup.
+2026-12-03T13:43:29.5611873Z ##[group]Generating build summary
+2026-12-03T13:43:29.5618008Z exporting build record to /home/runner/work/_temp/docker-actions-toolkit-JcDVvg/export
+2026-12-03T13:43:29.5631525Z (node:3431) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-03T13:43:29.5632756Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-03T13:43:29.7848844Z [command]/usr/bin/docker buildx history export --builder builder-b1073353-852e-4837-9c1f-783cbb388a06 --output /home/runner/work/_temp/docker-actions-toolkit-JcDVvg/export/Eshan-07~pipelinepilot~KBHYGJ.dockerbuild kbhygjppn283c8035zscm29he --finalize
+2026-12-03T13:43:29.9291139Z Build record written to /home/runner/work/_temp/docker-actions-toolkit-JcDVvg/export/Eshan-07~pipelinepilot~KBHYGJ.dockerbuild (34.37 KB)
+2026-12-03T13:43:29.9316697Z Uploading Eshan-07~pipelinepilot~KBHYGJ.dockerbuild to blob storage
+2026-12-03T13:43:30.1577287Z Beginning upload of artifact content to blob storage
+2026-12-03T13:43:30.1676120Z (node:3431) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-03T13:43:30.1683491Z Uploaded bytes 35195
+2026-12-03T13:43:30.1952422Z Finished uploading artifact content to blob storage!
+2026-12-03T13:43:30.1957325Z SHA256 hash of uploaded artifact is 2b4ed2be48e2d7102c3d6f70c895b9888febdc090fc123793c0abea89de3bcb1
+2026-12-03T13:43:30.1958573Z Finalizing artifact upload
+2026-12-03T13:43:30.6153042Z Artifact successfully finalized (15726863174)
+2026-12-03T13:43:30.6154242Z Artifact download URL: https://github.com/Eshan-07/pipelinepilot/actions/runs/47118552737/artifacts/15726863174
+2026-12-03T13:43:30.6172203Z Writing summary
+2026-12-03T13:43:30.6187236Z ##[endgroup]
+2026-12-03T13:43:30.6188105Z ##[group]Removing temp folder /home/runner/work/_temp/docker-actions-toolkit-zE383p
+2026-12-03T13:43:30.6192141Z ##[endgroup]
+2026-12-03T13:43:30.6192782Z ##[group]Post cache
+2026-12-03T13:43:30.6194110Z State not set
+2026-12-03T13:43:30.6194719Z ##[endgroup]
+2026-12-03T13:43:30.6378924Z Post job cleanup.
+2026-12-03T13:43:30.8976979Z ##[group]Removing builder
+2026-12-03T13:43:30.8983934Z (node:3581) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-03T13:43:30.8985227Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-03T13:43:31.0455501Z [command]/usr/bin/docker buildx rm builder-b1073353-852e-4837-9c1f-783cbb388a06
+2026-12-03T13:43:31.2302617Z builder-b1073353-852e-4837-9c1f-783cbb388a06 removed
+2026-12-03T13:43:31.2352311Z ##[endgroup]
+2026-12-03T13:43:31.2353025Z ##[group]Cleaning up certificates
+2026-12-03T13:43:31.2355059Z ##[endgroup]
+2026-12-03T13:43:31.2355735Z ##[group]Post cache
+2026-12-03T13:43:31.2358724Z State not set
+2026-12-03T13:43:31.2359404Z ##[endgroup]
+2026-12-03T13:43:31.2587434Z Post job cleanup.
+2026-12-03T13:43:31.3520405Z [command]/usr/bin/git version
+2026-12-03T13:43:31.3568433Z git version 2.56.1
+2026-12-03T13:43:31.3645234Z Temporarily overriding HOME='/home/runner/work/_temp/731984f3-9a5c-437d-b249-e639448d9856' before making global git config changes
+2026-12-03T13:43:31.3646728Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-03T13:43:31.3650970Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/pipelinepilot/pipelinepilot
+2026-12-03T13:43:31.3698750Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-03T13:43:31.3762223Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-03T13:43:31.4042874Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-03T13:43:31.4075074Z http.https://github.com/.extraheader
+2026-12-03T13:43:31.4089317Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-03T13:43:31.4132750Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-03T13:43:31.4417290Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-03T13:43:31.4467391Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-03T13:43:31.4889971Z Cleaning up orphan processes
+2026-12-03T13:43:31.5307642Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, docker/build-push-action@v6, docker/setup-buildx-action@v3. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
