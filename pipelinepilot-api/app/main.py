@@ -1,9 +1,32 @@
-from fastapi import FastAPI, Response, status
+import logging
+from contextlib import asynccontextmanager
+
+from fastapi import Depends, FastAPI, HTTPException, Response, status
 from sqlalchemy import text
+from sqlalchemy.orm import Session
 
 from app import db
+from app.models import Base, WorkflowRun
+from app.schemas import RunCreate, RunOut
 
-app = FastAPI(title="PipelinePilot API")
+log = logging.getLogger("pipelinepilot")
+
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    try:
+        Base.metadata.create_all(db.engine)
+    except Exception:
+        log.warning("could not create tables at startup (is the database up?)")
+    yield
+
+
+app = FastAPI(title="PipelinePilot API", lifespan=lifespan)
+
+
+def get_session():
+    with db.SessionLocal() as session:
+        yield session
 
 
 @app.get("/health")
@@ -15,3 +38,19 @@ def health(response: Response):
     except Exception:
         response.status_code = status.HTTP_503_SERVICE_UNAVAILABLE
         return {"status": "degraded", "database": "down"}
+
+
+@app.post("/runs", response_model=RunOut, status_code=status.HTTP_201_CREATED)
+def create_run(payload: RunCreate, session: Session = Depends(get_session)):
+    run = WorkflowRun(**payload.model_dump())
+    session.add(run)
+    session.commit()
+    return run
+
+
+@app.get("/runs/{run_id}", response_model=RunOut)
+def get_run(run_id: int, session: Session = Depends(get_session)):
+    run = session.get(WorkflowRun, run_id)
+    if run is None:
+        raise HTTPException(status_code=404, detail="run not found")
+    return run
