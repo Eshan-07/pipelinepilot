@@ -8,6 +8,7 @@ from sqlalchemy.orm import Session
 from app import db
 from app.models import Base, WorkflowRun
 from app.schemas import RunCreate, RunOut
+from app.webhook import router as webhook_router
 
 log = logging.getLogger("pipelinepilot")
 
@@ -22,6 +23,7 @@ async def lifespan(app: FastAPI):
 
 
 app = FastAPI(title="PipelinePilot API", lifespan=lifespan)
+app.include_router(webhook_router)
 
 
 def get_session():
