@@ -1,0 +1,56 @@
+import re
+from dataclasses import dataclass
+
+TIMESTAMP = re.compile(r"^\d{4}-\d{2}-\d{2}T[\d:.]+Z\s?")
+
+
+@dataclass(frozen=True)
+class Rule:
+    label: str
+    name: str
+    pattern: re.Pattern
+
+
+def _rule(label: str, name: str, regex: str) -> Rule:
+    return Rule(label, name, re.compile(regex, re.MULTILINE))
+
+
+# Order matters: the most specific clues come first.
+RULES = [
+    _rule("network_error", "pip-no-versions",
+          r"\(from versions: none\)"),
+    _rule("network_error", "network-failure",
+          r"Temporary failure in name resolution|Connection timed out|ReadTimeoutError|Max retries exceeded"),
+    _rule("runner_resource", "out-of-disk-or-memory",
+          r"No space left on device|OOMKilled|exit code 137|Cannot allocate memory"),
+    _rule("dependency_conflict", "pip-resolution",
+          r"No matching distribution found|Could not find a version that satisfies|ResolutionImpossible"),
+    _rule("docker_build_error", "docker-build",
+          r"failed to solve|failed to compute cache key|dockerfile parse error"),
+    _rule("config_error", "env-var-not-set",
+          r"FATAL: .*environment variable .* (is )?not set|KeyError: '[A-Z_]+'"),
+    _rule("test_failure", "pytest-failure",
+          r"^(\S+\s)?FAILED tests/|^(\S+\s)?E\s+AssertionError|={3,} FAILURES ={3,}"),
+]
+
+
+@dataclass(frozen=True)
+class Result:
+    label: str
+    rule: str | None
+    evidence: str | None
+
+
+def _line_at(text: str, pos: int) -> str:
+    start = text.rfind("\n", 0, pos) + 1
+    end = text.find("\n", pos)
+    line = text[start : end if end != -1 else len(text)]
+    return TIMESTAMP.sub("", line).strip()[:200]
+
+
+def classify(log_text: str) -> Result:
+    for rule in RULES:
+        m = rule.pattern.search(log_text)
+        if m:
+            return Result(rule.label, rule.name, _line_at(log_text, m.start()))
+    return Result("unknown", None, None)
