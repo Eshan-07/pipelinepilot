@@ -1,0 +1,38 @@
+{"id": 1, "kind": "go_unknown_revision", "label": "dependency_conflict", "log_text": "go: github.com/foo/bar@v9.9.9: reading github.com/foo/bar/go.mod at revision v9.9.9: unknown revision v9.9.9\nError: Process completed with exit code 1."}
+{"id": 2, "kind": "maven_missing_artifact", "label": "dependency_conflict", "log_text": "[ERROR] Failed to execute goal on project demo: Could not resolve dependencies for project com.example:demo:jar:1.0: Could not find artifact org.foo:bar:jar:9.9.9 in central (https://repo.maven.apache.org/maven2)"}
+{"id": 3, "kind": "cargo_no_version", "label": "dependency_conflict", "log_text": "error: failed to select a version for the requirement `serde = \"^99.0\"`\ncandidate versions found which didn't match: 1.0.200, 1.0.199"}
+{"id": 4, "kind": "npm_eresolve", "label": "dependency_conflict", "log_text": "npm ERR! code ERESOLVE\nnpm ERR! ERESOLVE unable to resolve dependency tree"}
+{"id": 5, "kind": "pip_incompatible", "label": "dependency_conflict", "log_text": "ERROR: pip's dependency resolver does not currently take into account all the packages that are installed.\nrequests 2.31.0 requires urllib3<3,>=1.21.1, but you have urllib3 3.0.0 which is incompatible."}
+{"id": 6, "kind": "yarn_no_versions", "label": "dependency_conflict", "log_text": "error Couldn't find any versions for \"left-pad\" that matches \"99.0.0\""}
+{"id": 7, "kind": "go_no_such_host", "label": "network_error", "log_text": "dial tcp: lookup proxy.golang.org on 127.0.0.53:53: no such host"}
+{"id": 8, "kind": "npm_econnreset", "label": "network_error", "log_text": "npm ERR! code ECONNRESET\nnpm ERR! network request to https://registry.npmjs.org/left-pad failed, reason: read ECONNRESET"}
+{"id": 9, "kind": "curl_refused", "label": "network_error", "log_text": "curl: (7) Failed to connect to registry.example.com port 443: Connection refused"}
+{"id": 10, "kind": "git_unable_to_access", "label": "network_error", "log_text": "fatal: unable to access 'https://github.com/x/y.git/': Could not resolve host: github.com"}
+{"id": 11, "kind": "node_etimedout", "label": "network_error", "log_text": "Error: connect ETIMEDOUT 104.16.0.35:443"}
+{"id": 12, "kind": "pip_connect_timeout", "label": "network_error", "log_text": "WARNING: Retrying (Retry(total=0, connect=None)) after connection broken by 'ConnectTimeoutError(<pip._vendor.urllib3.connection.HTTPSConnection object>, 'Connection to pypi.org timed out. (connect timeout=15)')'"}
+{"id": 13, "kind": "dotnet_no_space", "label": "runner_resource", "log_text": "System.IO.IOException: No space left on device : '/home/runner/work/_temp/_runner_file_commands/save_state_1a2b'"}
+{"id": 14, "kind": "runner_shutdown", "label": "runner_resource", "log_text": "The runner has received a shutdown signal. This can happen when the runner service is stopped, or a manually started runner is canceled."}
+{"id": 15, "kind": "java_heap", "label": "runner_resource", "log_text": "Exception in thread \"main\" java.lang.OutOfMemoryError: Java heap space"}
+{"id": 16, "kind": "node_heap", "label": "runner_resource", "log_text": "FATAL ERROR: Reached heap limit Allocation failed - JavaScript heap out of memory"}
+{"id": 17, "kind": "exit_137", "label": "runner_resource", "log_text": "Error: Process completed with exit code 137."}
+{"id": 18, "kind": "apt_write_error", "label": "runner_resource", "log_text": "E: Write error - write (28: No space left on device)"}
+{"id": 19, "kind": "lstat_dockerfile", "label": "docker_build_error", "log_text": "unable to prepare context: unable to evaluate symlinks in Dockerfile path: lstat /home/runner/work/x/Dockerfile: no such file or directory"}
+{"id": 20, "kind": "pull_access_denied", "label": "docker_build_error", "log_text": "Error response from daemon: pull access denied for myorg/base, repository does not exist or may require 'docker login'"}
+{"id": 21, "kind": "copy_failed_legacy", "label": "docker_build_error", "log_text": "Step 5/9 : COPY . /app\nCOPY failed: file not found in build context or excluded by .dockerignore: stat app: file does not exist"}
+{"id": 22, "kind": "buildkit_run_failed", "label": "docker_build_error", "log_text": "#12 ERROR: process \"/bin/sh -c npm run build\" did not complete successfully: exit code: 2\n------\nERROR: failed to solve: process \"/bin/sh -c npm run build\" did not complete successfully: exit code: 2"}
+{"id": 23, "kind": "uppercase_repo", "label": "docker_build_error", "log_text": "docker: invalid reference format: repository name must be lowercase."}
+{"id": 24, "kind": "unresolved_action", "label": "config_error", "log_text": "Error: Unable to resolve action `actions/checkout@v99`, unable to find version `v99`"}
+{"id": 25, "kind": "invalid_workflow", "label": "config_error", "log_text": "Invalid workflow file: .github/workflows/ci.yml#L12\nThe workflow is not valid. .github/workflows/ci.yml (Line: 12, Col: 9): Unexpected value 'runs_on'"}
+{"id": 26, "kind": "no_access_integration", "label": "config_error", "log_text": "Error: Resource not accessible by integration"}
+{"id": 27, "kind": "eacces_lowercase", "label": "config_error", "log_text": "EACCES: permission denied, open '/github/workspace/package-lock.json'"}
+{"id": 28, "kind": "missing_setting", "label": "config_error", "log_text": "ValueError: Missing required setting: DATABASE_URL"}
+{"id": 29, "kind": "mkdir_permission", "label": "config_error", "log_text": "mkdir: cannot create directory '/opt/app': Permission denied"}
+{"id": 30, "kind": "junit_maven", "label": "test_failure", "log_text": "[ERROR] Tests run: 12, Failures: 2, Errors: 0, Skipped: 0\n[ERROR] There are test failures."}
+{"id": 31, "kind": "go_test", "label": "test_failure", "log_text": "--- FAIL: TestAdd (0.00s)\n    add_test.go:12: expected 5, got -1\nFAIL\nFAIL\texample.com/calc\t0.004s"}
+{"id": 32, "kind": "pytest_failed_line", "label": "test_failure", "log_text": "FAILED tests/test_api.py::test_create - assert 404 == 201"}
+{"id": 33, "kind": "unittest", "label": "test_failure", "log_text": "FAIL: test_add (tests.test_calc.TestCalc)\nAssertionError: -1 != 5\nRan 3 tests in 0.002s"}
+{"id": 34, "kind": "jest", "label": "test_failure", "log_text": "  add > returns sum\n    expect(received).toBe(expected)\n    Expected: 5\n    Received: -1\nTests:       1 failed, 4 passed, 5 total"}
+{"id": 35, "kind": "rspec", "label": "test_failure", "log_text": "Failure/Error: expect(add(2, 3)).to eq(5)\n1 example, 1 failure"}
+{"id": 36, "kind": "canceled", "label": "unknown", "log_text": "Error: The operation was canceled."}
+{"id": 37, "kind": "bare_exit", "label": "unknown", "log_text": "##[error]Process completed with exit code 1."}
+{"id": 38, "kind": "superseded", "label": "unknown", "log_text": "Error: Canceling since a higher priority waiting request for 'ci-refs/heads/main' exists"}
