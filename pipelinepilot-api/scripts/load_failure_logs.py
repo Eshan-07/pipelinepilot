@@ -1,4 +1,5 @@
 """Load the saved Phase 3 failure logs into PipelinePilot via POST /runs."""
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -42,7 +43,7 @@ def main() -> int:
             "failed_step": step,
             "log_text": log_file.read_text(errors="replace"),
         }
-        r = httpx.post(f"{API}/runs", json=payload, timeout=30)
+        r = httpx.post(f"{API}/runs", json=payload, timeout=30, headers={"X-API-Key": os.environ.get("API_KEY", "")})
         print(f"{name}: HTTP {r.status_code} -> id {r.json().get('id')}")
     return 0
 

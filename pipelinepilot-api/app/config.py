@@ -13,6 +13,7 @@ class Settings(BaseSettings):
     webhook_secret: str = ""
     github_token: str = ""
     allowed_repos: str = "Eshan-07/pipelinepilot"
+    api_key: str = ""
 
     @property
     def database_url(self) -> URL:

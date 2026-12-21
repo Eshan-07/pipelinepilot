@@ -8,6 +8,7 @@ from sqlalchemy.orm import Session
 from app import db
 from app.models import Base, WorkflowRun
 from app.schemas import RunCreate, RunOut
+from app.security import require_api_key
 from app.webhook import router as webhook_router
 
 log = logging.getLogger("pipelinepilot")
@@ -42,7 +43,7 @@ def health(response: Response):
         return {"status": "degraded", "database": "down"}
 
 
-@app.post("/runs", response_model=RunOut, status_code=status.HTTP_201_CREATED)
+@app.post("/runs", response_model=RunOut, status_code=status.HTTP_201_CREATED, dependencies=[Depends(require_api_key)])
 def create_run(payload: RunCreate, session: Session = Depends(get_session)):
     run = WorkflowRun(**payload.model_dump())
     session.add(run)
@@ -50,7 +51,7 @@ def create_run(payload: RunCreate, session: Session = Depends(get_session)):
     return run
 
 
-@app.get("/runs/{run_id}", response_model=RunOut)
+@app.get("/runs/{run_id}", response_model=RunOut, dependencies=[Depends(require_api_key)])
 def get_run(run_id: int, session: Session = Depends(get_session)):
     run = session.get(WorkflowRun, run_id)
     if run is None:
