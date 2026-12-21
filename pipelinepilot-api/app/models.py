@@ -1,6 +1,6 @@
 from datetime import datetime, timezone
 
-from sqlalchemy import DateTime, String, Text
+from sqlalchemy import BigInteger, DateTime, String, Text
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
 
 
@@ -18,6 +18,9 @@ class WorkflowRun(Base):
     workflow_name: Mapped[str] = mapped_column(String(200))
     status: Mapped[str] = mapped_column(String(30))
     failed_step: Mapped[str | None] = mapped_column(String(200), nullable=True)
+    github_run_id: Mapped[int | None] = mapped_column(
+        BigInteger, unique=True, nullable=True
+    )
     log_text: Mapped[str] = mapped_column(Text)
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), default=lambda: datetime.now(timezone.utc)

@@ -11,6 +11,7 @@ class Settings(BaseSettings):
     postgres_host: str = "127.0.0.1"
     postgres_port: int = 5432
     webhook_secret: str = ""
+    github_token: str = ""
 
     @property
     def database_url(self) -> URL:
