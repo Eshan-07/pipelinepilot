@@ -12,6 +12,7 @@ class Settings(BaseSettings):
     postgres_port: int = 5432
     webhook_secret: str = ""
     github_token: str = ""
+    allowed_repos: str = "Eshan-07/pipelinepilot"
 
     @property
     def database_url(self) -> URL:
