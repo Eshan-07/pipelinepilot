@@ -21,6 +21,9 @@ class WorkflowRun(Base):
     github_run_id: Mapped[int | None] = mapped_column(
         BigInteger, unique=True, nullable=True
     )
+    label: Mapped[str | None] = mapped_column(String(40), nullable=True)
+    label_rule: Mapped[str | None] = mapped_column(String(60), nullable=True)
+    label_evidence: Mapped[str | None] = mapped_column(String(300), nullable=True)
     log_text: Mapped[str] = mapped_column(Text)
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), default=lambda: datetime.now(timezone.utc)

@@ -23,4 +23,7 @@ class RunOut(BaseModel):
     workflow_name: str
     status: str
     failed_step: str | None
+    label: str | None = None
+    label_rule: str | None = None
+    label_evidence: str | None = None
     created_at: datetime
